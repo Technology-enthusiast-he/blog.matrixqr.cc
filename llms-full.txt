@@ -1091,7 +1091,7 @@ QR Code & Privacy Guides
 
 By MatrixQR Studio • Published on September 10, 2026 • Updated November 10, 2026 • 6 min read
 
-A **customizable QR code generator** lets users adjust a code’s appearance, such as its colors or logo, and export it in one or more formats. Client-side generation can keep QR payload processing in the browser, but the app’s other network requests, third-party resources, and export implementation should be checked separately. An SVG file may contain vector paths or may simply embed a raster image, so the file format alone does not prove that the QR artwork is vector-based.
+A **customizable QR code generator** lets users adjust a code’s appearance, such as its colors or logo, and export it in one or more formats. A custom QR code generator comparison should also distinguish visual design controls from managed features such as editable destinations and scan analytics. Client-side generation can keep QR payload processing in the browser, but the app’s other network requests, third-party resources, and export implementation should be checked separately. An SVG file may contain vector paths or may simply embed a raster image, so the file format alone does not prove that the QR artwork is vector-based.
 
 ⚠️ Clarifying "Customization" vs. Data Privacy
 
@@ -1117,7 +1117,7 @@ This is a documentation-based comparison snapshot checked on November 10, 2026, 
 
 - **Pricing & License Transparency:** Are vector exports or branding options locked behind paywalls?
 
-- **Visual Customization Freedom:** Support for custom hex colors, center logo insertion, and dot shapes.
+- **Visual Customization Freedom:** Support for custom QR code designs, including custom hex colors, center logo insertion, and dot shapes.
 
 - **Analytics & Dependencies:** Which scripts, redirects, cookies, and third-party services are used? This review does not certify legal compliance.
 
