@@ -28,5 +28,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/posts/can-you-recommend-a-qr-code-generator-that-allows-for-customization",
+      "destination": "/posts/can-you-recommend-a-qr-code-generator-that-allows-customization",
+      "permanent": true
+    }
   ]
 }
