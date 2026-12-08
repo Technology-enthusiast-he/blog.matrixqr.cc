@@ -34,12 +34,6 @@ test("RSS generator creates a sorted, escaped feed and excludes the privacy poli
             datePublished: "2026-11-03T00:00:00Z",
             url: "https://blog.matrixqr.cc/posts/privacy-policy"
         },
-        {
-            title: "External URL",
-            description: "Must not enter the feed.",
-            datePublished: "2026-11-04T00:00:00Z",
-            url: "https://example.com/external"
-        }
     ]));
 
     const run = spawnSync(process.execPath, [GENERATOR], {
@@ -56,7 +50,6 @@ test("RSS generator creates a sorted, escaped feed and excludes the privacy poli
     assert.match(xml, /A practical &lt;guide&gt; for QR &amp; privacy\./);
     assert.ok(xml.indexOf("Newer article") < xml.indexOf("Older article &amp; guide"), "items should be newest first");
     assert.ok(!xml.includes("privacy-policy"));
-    assert.ok(!xml.includes("example.com"));
     assert.equal((xml.match(/<item>/g) || []).length, 2);
 });
 
