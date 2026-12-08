@@ -31,6 +31,8 @@ jobs:
           node --check scripts/article-source-files.js
           node --check scripts/article-source-files.test.js
           node --check scripts/generate-blog.js
+          node --check scripts/generate-rss.js
+          node --check scripts/generate-rss.test.js
           node --check scripts/generate-blog-dates.test.js
           node --check scripts/schema-normalization-idempotence.test.js
           node --check scripts/generate-llms.js
@@ -61,6 +63,9 @@ jobs:
 
       - name: Test shared article source discovery and generated-page exclusions
         run: node --test scripts/article-source-files.test.js
+
+      - name: Test RSS feed generation and validation
+        run: npm run test:rss
 
       - name: Test article index date validation and sorting
         run: node --test scripts/generate-blog-dates.test.js
@@ -99,6 +104,19 @@ jobs:
 
       - name: Run full site build
         run: npm run build
+
+      - name: Verify generated RSS feed
+        run: |
+          node -e "
+          const fs = require('fs');
+          const xml = fs.readFileSync('rss.xml', 'utf8');
+          if (!xml.startsWith('<?xml')) throw new Error('RSS XML declaration is missing');
+          if (!xml.includes('<atom:link href=\"https://blog.matrixqr.cc/rss.xml\" rel=\"self\"')) throw new Error('RSS self link is missing');
+          if (!xml.includes('<item>')) throw new Error('RSS feed contains no articles');
+          if (xml.includes('/posts/privacy-policy')) throw new Error('Privacy policy must not appear as an RSS article');
+          if (/<link>https?:\\/\\/(?!blog\\.matrixqr\\.cc)/i.test(xml)) throw new Error('RSS feed contains an off-site article URL');
+          console.log('PASS: rss.xml contains article items, a self link, and only MatrixQR Blog article URLs.');
+          "
 
       - name: Check second full build is idempotent
         run: node scripts/validate-build-idempotence.js
