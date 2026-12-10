@@ -5,12 +5,15 @@ function injectSiteSponsor() {
     if (!footer || !footer.parentNode) return;
 
     const section = document.createElement("section");
-    section.className = "w-full px-6 pb-6";
+    section.className = "w-full pb-6";
     section.setAttribute("data-site-sponsor", "true");
     section.setAttribute("aria-label", "Sponsor");
 
+    const wrapper = document.createElement("div");
+    wrapper.className = "max-w-7xl mx-auto px-6 flex justify-end";
+
     const container = document.createElement("div");
-    container.className = "max-w-7xl mx-auto rounded-2xl border border-slate-800/80 bg-[#080d1a]/70 px-5 py-4 sm:px-6";
+    container.className = "w-full lg:w-[calc(33.333333%_-_2rem)] rounded-2xl border border-slate-800/80 bg-[#080d1a]/70 px-5 py-4 sm:px-6";
 
     const link = document.createElement("a");
     link.href = "https://replikasaatblog.com/";
@@ -24,7 +27,8 @@ function injectSiteSponsor() {
     link.append(accent, document.createTextNode("Sponsor"));
 
     container.append(link);
-    section.append(container);
+    wrapper.append(container);
+    section.append(wrapper);
     footer.parentNode.insertBefore(section, footer);
 }
 
