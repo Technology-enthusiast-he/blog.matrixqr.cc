@@ -5,24 +5,82 @@ on:
     branches:
       - main
       - master
+    paths:
+      - "index.html"
+      - "posts/**/*.html"
+      - ".github/workflows/indexnow.yml"
+
+permissions:
+  contents: read
 
 jobs:
   indexnow:
     runs-on: ubuntu-latest
     steps:
-      - name: Send IndexNow Request to Bing
-        run: |
-          curl -v -X POST "https://api.indexnow.org/indexnow" \
-          -H "Content-Type: application/json; charset=utf-8" \
-          -d '{
-            "host": "blog.matrixqr.cc",
-            "key": "128b266e75164b4d9796276d274dbf5d",
-            "keyLocation": "https://blog.matrixqr.cc/128b266e75164b4d9796276d274dbf5d.txt",
-            "urlList": [
-              "https://blog.matrixqr.cc/"
-            ]
-          }'
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Ping Google Sitemap
+      - name: Collect changed canonical URLs
+        id: urls
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
         run: |
-          curl "https://www.google.com/ping?sitemap=https://blog.matrixqr.cc/sitemap.xml"
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+
+          const before = process.env.BEFORE_SHA;
+          const after = process.env.AFTER_SHA;
+          const zeroSha = /^0+$/.test(before || '');
+          const changedFiles = zeroSha
+            ? []
+            : execFileSync('git', ['diff', '--name-only', before, after, '--', 'index.html', 'posts/**/*.html'], { encoding: 'utf8' })
+                .split(/\r?\n/)
+                .filter(Boolean);
+
+          const urls = new Set();
+          for (const file of changedFiles) {
+            if (!fs.existsSync(file) || !file.endsWith('.html')) continue;
+            const html = fs.readFileSync(file, 'utf8');
+            const match = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["'][^>]*>/i)
+              || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["'][^>]*>/i);
+            if (!match) {
+              console.error(`Skipping ${file}: canonical URL not found.`);
+              continue;
+            }
+            try {
+              const url = new URL(match[1]);
+              if (url.protocol === 'https:' && url.hostname === 'blog.matrixqr.cc') urls.add(url.href);
+            } catch {
+              console.error(`Skipping ${file}: invalid canonical URL.`);
+            }
+          }
+
+          const result = [...urls];
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `url_list=${JSON.stringify(result)}\n`);
+          console.log(result.length ? `Prepared ${result.length} changed canonical URL(s).` : 'No changed canonical URLs to submit.');
+          NODE
+
+      - name: Submit changed URLs to IndexNow
+        if: steps.urls.outputs.url_list != '[]' && steps.urls.outputs.url_list != ''
+        env:
+          URL_LIST: ${{ steps.urls.outputs.url_list }}
+        run: |
+          node <<'NODE' > /tmp/indexnow-payload.json
+          const urls = JSON.parse(process.env.URL_LIST);
+          const payload = {
+            host: 'blog.matrixqr.cc',
+            key: '128b266e75164b4d9796276d274dbf5d',
+            keyLocation: 'https://blog.matrixqr.cc/128b266e75164b4d9796276d274dbf5d.txt',
+            urlList: urls,
+          };
+          process.stdout.write(JSON.stringify(payload));
+          NODE
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @/tmp/indexnow-payload.json
+          echo "IndexNow accepted the changed canonical URL submission."
