@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, "..");
 function readSidebar(relativePath) {
     const html = fs.readFileSync(path.join(ROOT, relativePath), "utf8");
     const match = html.match(/<!-- Right: Sidebar -->[\s\S]*?<aside\b[\s\S]*?<\/aside>/i);
-    assert.ok(match, \`Right: Sidebar block not found in \${relativePath}\`);
+    assert.ok(match, "Right: Sidebar block not found in " + relativePath);
     return match[0].replace(/\r\n/g, "\n").trim();
 }
 
