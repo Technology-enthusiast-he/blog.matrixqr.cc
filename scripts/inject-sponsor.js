@@ -10,12 +10,14 @@ const END_MARKER = "<!-- SITE-SPONSOR-END -->";
 function buildSponsorMarkup() {
     return [
         START_MARKER,
-        '<section class="w-full px-6 pb-6" data-site-sponsor="true" aria-label="Sponsor">',
-        '    <div class="max-w-7xl mx-auto rounded-2xl border border-slate-800/80 bg-[#080d1a]/70 px-5 py-4 sm:px-6">',
-        '        <a href="https://replikasaatblog.com/" target="_blank" rel="sponsored noopener noreferrer" class="inline-flex items-center gap-3 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors">',
-        '            <span aria-hidden="true" class="h-7 w-1 rounded-full bg-cyan-300"></span>',
-        '            Sponsor',
-        '        </a>',
+        '<section class="w-full pb-6" data-site-sponsor="true" aria-label="Sponsor">',
+        '    <div class="max-w-7xl mx-auto px-6 flex justify-end">',
+        '        <div class="w-full lg:w-[calc(33.333333%_-_2rem)] rounded-2xl border border-slate-800/80 bg-[#080d1a]/70 px-5 py-4 sm:px-6">',
+        '            <a href="https://replikasaatblog.com/" target="_blank" rel="sponsored noopener noreferrer" class="inline-flex items-center gap-3 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors">',
+        '                <span aria-hidden="true" class="h-7 w-1 rounded-full bg-cyan-300"></span>',
+        '                Sponsor',
+        '            </a>',
+        '        </div>',
         '    </div>',
         '</section>',
         END_MARKER
@@ -25,12 +27,12 @@ function buildSponsorMarkup() {
 function injectSponsor(html) {
     if (html.includes(START_MARKER) || html.includes(END_MARKER)) return html;
 
-    const footerMatch = /<footer\b/i.exec(html);
+    const footerMatch = /<footer\\b/i.exec(html);
     if (footerMatch) {
         return html.slice(0, footerMatch.index) + buildSponsorMarkup() + "\n\n    " + html.slice(footerMatch.index);
     }
 
-    const bodyClose = /<\/body\s*>/i.exec(html);
+    const bodyClose = /<\\/body\\s*>/i.exec(html);
     if (bodyClose) {
         return html.slice(0, bodyClose.index) + buildSponsorMarkup() + "\n" + html.slice(bodyClose.index);
     }
