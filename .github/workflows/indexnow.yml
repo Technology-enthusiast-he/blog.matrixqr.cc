@@ -25,8 +25,8 @@ jobs:
       - name: Collect changed canonical URLs
         id: urls
         env:
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.sha }}
+          BEFORE_SHA: \${{ github.event.before }}
+          AFTER_SHA: \${{ github.sha }}
         run: |
           node <<'NODE'
           const { execFileSync } = require('node:child_process');
@@ -39,7 +39,7 @@ jobs:
           const changedFiles = zeroSha
             ? []
             : execFileSync('git', ['diff', '--name-only', before, after, '--', 'index.html', 'posts/**/*.html'], { encoding: 'utf8' })
-                .split(/\\r?\\n/)
+                .split(/\r?\n/)
                 .filter(Boolean);
 
           const urls = new Set();
@@ -48,30 +48,33 @@ jobs:
             const html = fs.readFileSync(file, 'utf8');
             const canonicals = getLinksByRel(html, 'canonical');
             if (canonicals.length !== 1) {
-              console.error(`Skipping ${file}: expected exactly one canonical URL, found ${canonicals.length}.`);
+              console.error(\`Skipping \${file}: expected exactly one canonical URL, found \${canonicals.length}.\`);
               continue;
             }
             try {
               const url = new URL(canonicals[0]);
               if (url.protocol === 'https:' && url.hostname === 'blog.matrixqr.cc') urls.add(url.href);
-              else console.error(`Skipping ${file}: canonical URL is outside the approved HTTPS blog origin.`);
+              else console.error(\`Skipping \${file}: canonical URL is outside the approved HTTPS blog origin.\`);
             } catch {
-              console.error(`Skipping ${file}: invalid canonical URL.`);
+              console.error(\`Skipping \${file}: invalid canonical URL.\`);
             }
           }
 
           const result = [...urls];
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `url_list=${JSON.stringify(result)}\\n`);
-          console.log(result.length ? `Prepared ${result.length} changed canonical URL(s).` : 'No changed canonical URLs to submit.');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, \`url_list=\${JSON.stringify(result)}\n\`);
+          console.log(result.length ? \`Prepared \${result.length} changed canonical URL(s).\` : 'No changed canonical URLs to submit.');
           NODE
 
       - name: Submit changed URLs to IndexNow
         if: steps.urls.outputs.url_list != '[]' && steps.urls.outputs.url_list != ''
         env:
-          URL_LIST: ${{ steps.urls.outputs.url_list }}
+          URL_LIST: \${{ steps.urls.outputs.url_list }}
         run: |
           node <<'NODE' > /tmp/indexnow-payload.json
           const urls = JSON.parse(process.env.URL_LIST);
+          if (!Array.isArray(urls) || urls.length === 0) {
+            throw new Error('Refusing to submit an empty IndexNow URL list.');
+          }
           const payload = {
             host: 'blog.matrixqr.cc',
             key: '128b266e75164b4d9796276d274dbf5d',
@@ -80,8 +83,8 @@ jobs:
           };
           process.stdout.write(JSON.stringify(payload));
           NODE
-          curl --fail-with-body --silent --show-error \\
-            -X POST "https://api.indexnow.org/indexnow" \\
-            -H "Content-Type: application/json; charset=utf-8" \\
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
             --data-binary @/tmp/indexnow-payload.json
           echo "IndexNow accepted the changed canonical URL submission."
