@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Phishing (Quishing): How to Spot Fake QR Codes and Scan Safely</title>
+    <meta name="description" content="Learn how QR code phishing works, where fake QR codes appear, how to inspect a link before opening it, and what to do if you scanned a suspicious code.">
+    <meta name="keywords" content="QR code phishing, quishing, fake QR code, QR code scam, scan QR codes safely, malicious QR code">
+    <link rel="canonical" href="https://blog.matrixqr.cc/posts/qr-code-phishing-quishing-safety-guide">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.matrixqr.cc/posts/qr-code-phishing-quishing-safety-guide">
+    <meta property="og:site_name" content="MatrixQR Blog">
+    <meta property="og:title" content="QR Code Phishing (Quishing): How to Spot Fake QR Codes and Scan Safely">
+    <meta property="og:description" content="Learn how QR code phishing works, where fake QR codes appear, how to inspect a link before opening it, and what to do if you scanned a suspicious code.">
+    <meta property="og:image" content="https://blog.matrixqr.cc/posts/images/qr-code-phishing-safety-guide.svg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QR code phishing safety guide illustration with a QR code and protective shield">
+    <meta property="article:published_time" content="2026-12-09T08:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-10T08:00:00+00:00">
+    <meta property="article:author" content="MatrixQR Studio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QR Code Phishing (Quishing): How to Spot Fake QR Codes and Scan Safely">
+    <meta name="twitter:description" content="Learn how QR code phishing works, where fake QR codes appear, how to inspect a link before opening it, and what to do if you scanned a suspicious code.">
+    <meta name="twitter:image" content="https://blog.matrixqr.cc/posts/images/qr-code-phishing-safety-guide.svg">
+    <meta name="twitter:image:alt" content="QR code phishing safety guide illustration with a QR code and protective shield">
+    <link rel="icon" type="image/png" href="/favicon-64x64.png" sizes="64x64">
+    <link rel="stylesheet" href="/dist/output.css">
+    <script src="https://unpkg.com/lucide@1.38.0/dist/umd/lucide.min.js"></script>
+    <style>
+        .header-banner{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:1px solid #334155;color:#fff;padding:32px;border-radius:12px;margin-bottom:28px}
+        .blog-category{text-transform:uppercase;font-size:.85rem;font-weight:700;letter-spacing:1.2px;color:#38bdf8;margin-bottom:12px}
+        h1{font-size:2.2rem;font-weight:800;line-height:1.25;margin:0 0 12px;color:#fff}
+        .meta-info{font-size:.9rem;color:#94a3b8}
+        .intro-text{font-size:1.12rem;color:#cbd5e1;margin-bottom:28px;line-height:1.75}
+        article h2{font-size:1.5rem;font-weight:700;color:#f8fafc;margin-top:40px;margin-bottom:16px;padding-left:12px;border-left:4px solid #38bdf8}
+        article h3{font-size:1.18rem;font-weight:650;color:#e2e8f0;margin-top:24px;margin-bottom:10px}
+        article p,article li{color:#cbd5e1;line-height:1.75}
+        article ul,article ol{padding-left:1.5rem;margin:0 0 1.4rem}
+        article ul{list-style:disc} article ol{list-style:decimal}
+        article li{margin-bottom:.55rem}
+        article a{color:#38bdf8;text-decoration:underline;text-underline-offset:3px}
+        .callout-box{background:rgba(15,23,42,.85);border:1px solid #0284c7;border-radius:8px;padding:20px 24px;margin:28px 0}
+        .callout-title{font-weight:700;color:#38bdf8;margin-bottom:8px}
+
+        .article-hero-image,.article-content-image{margin:28px 0 32px}
+        .article-hero-image img,.article-content-image img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #334155}
+        .article-hero-image figcaption,.article-content-image figcaption{font-size:.82rem;color:#94a3b8;text-align:center;margin-top:9px}
+        .faq-item{border-bottom:1px solid #334155;padding:18px 0}
+        .faq-question{font-weight:700;color:#7dd3fc;margin-bottom:8px;font-size:1.05rem}
+    </style>
+    <script type="application/ld+json">
+    [
+      {
+        "@context":"https://schema.org",
+        "@type":"BlogPosting",
+        "@id":"https://blog.matrixqr.cc/posts/qr-code-phishing-quishing-safety-guide#article",
+        "headline":"QR Code Phishing (Quishing): How to Spot Fake QR Codes and Scan Safely",
+        "description":"Learn how QR code phishing works, where fake QR codes appear, how to inspect a link before opening it, and what to do if you scanned a suspicious code.",
+        "author":{"@type":"Organization","name":"MatrixQR Studio","url":"https://www.matrixqr.cc/"},
+        "publisher":{"@type":"Organization","@id":"https://blog.matrixqr.cc/#organization","name":"MatrixQR Studio","url":"https://www.matrixqr.cc/","logo":{"@type":"ImageObject","url":"https://blog.matrixqr.cc/favicon-64x64.png"}},
+        "isPartOf":{"@type":"WebSite","@id":"https://blog.matrixqr.cc/#website","name":"MatrixQR Blog","url":"https://blog.matrixqr.cc/"},
+        "datePublished":"2026-12-09T08:00:00+00:00",
+        "dateModified":"2026-12-10T08:00:00+00:00",
+        "mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.matrixqr.cc/posts/qr-code-phishing-quishing-safety-guide"},
+        "articleSection":"QR Code Security & Privacy",
+        "keywords":["QR code phishing","quishing","fake QR code","QR code scam","scan QR codes safely","malicious QR code"],
+        "image":"https://blog.matrixqr.cc/posts/images/qr-code-phishing-safety-guide.svg"
+      },
+      {
+        "@context":"https://schema.org",
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://blog.matrixqr.cc/"},
+          {"@type":"ListItem","position":2,"name":"Posts","item":"https://blog.matrixqr.cc/posts/"},
+          {"@type":"ListItem","position":3,"name":"QR Code Phishing (Quishing): How to Spot Fake QR Codes and Scan Safely","item":"https://blog.matrixqr.cc/posts/qr-code-phishing-quishing-safety-guide"}
+        ]
+      },
+      {
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        "mainEntity":[
+          {"@type":"Question","name":"Can scanning a QR code infect my phone immediately?","acceptedAnswer":{"@type":"Answer","text":"Decoding a QR code does not automatically mean your phone is infected. The risk depends on what happens next, such as opening a malicious website, entering credentials, downloading an app, or approving a sensitive action. Keep your device updated and inspect the destination before proceeding."}},
+          {"@type":"Question","name":"What does quishing mean?","acceptedAnswer":{"@type":"Answer","text":"Quishing is QR code phishing. A scammer uses a QR code to hide or deliver a malicious link and persuade someone to visit a fake website or disclose sensitive information."}},
+          {"@type":"Question","name":"Is a QR code safe if the destination uses HTTPS?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. HTTPS encrypts the connection to a website, but it does not prove that the website is genuine or trustworthy. Check the exact domain and verify the request through a trusted channel."}},
+          {"@type":"Question","name":"What should I do after scanning a suspicious QR code?","acceptedAnswer":{"@type":"Answer","text":"Close the page, do not enter information or download anything, and do not approve unexpected prompts. If you entered a password, change it from the genuine service using a trusted route. If you exposed payment details, contact your bank promptly."}}
+        ]
+      }
+    ]
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col font-sans antialiased">
+<header class="bg-[#080d1a]/80 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="https://blog.matrixqr.cc/" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-600 rounded-xl flex items-center justify-center"><i data-lucide="qr-code" class="w-5 h-5 text-white"></i></div>
+            <div class="flex flex-col"><span class="font-black text-xl tracking-wider text-white">MATRIX<span class="text-cyan-400">BLOG</span></span><span class="text-[10px] text-slate-300 uppercase tracking-widest -mt-1">Tech & Security</span></div>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium"><a href="/posts/" class="text-cyan-400">All Articles</a><a href="https://www.matrixqr.cc/" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold rounded-xl">Launch App ↗</a></nav>
+    </div>
+</header>
+<main class="flex-1 w-full max-w-4xl mx-auto px-6 py-12">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-400"><ol class="flex items-center gap-2"><li><a href="https://blog.matrixqr.cc/">Home</a></li><li>/</li><li><a href="/posts/">Posts</a></li><li>/</li><li aria-current="page" class="text-slate-200">QR Code Phishing</li></ol></nav>
+    <article class="w-full">
+        <header class="header-banner">
+            <div class="blog-category">QR Code Security & Privacy</div>
+            <h1>QR Code Phishing (Quishing): How to Spot Fake QR Codes and Scan Safely</h1>
+            <div class="meta-info">By <strong>MatrixQR Studio</strong> • Published December 9, 2026 • Updated December 10, 2026 • 9 min read</div>
+        </header>
+        <figure class="article-hero-image">
+            <img src="/posts/images/qr-code-phishing-safety-guide.svg" alt="QR code phishing warning illustration with a QR code, warning symbol, and protective shield" width="1200" height="630" fetchpriority="high" decoding="async">
+            <figcaption>QR codes are convenient, but always verify the destination before opening it.</figcaption>
+        </figure>
+        <div class="callout-box">
+            <div class="callout-title">The short answer</div>
+            <p>A QR code is a way to present data, not a trust or safety certificate. A malicious code can send you to a convincing fake login page, a fraudulent payment page, or an unexpected download. The safest habit is to inspect the destination first, verify the source, and stop if the request does not match what you expected.</p>
+        </div>
+        <p class="intro-text">QR codes make it easy to open a menu, join a network, view a document, or start a payment. But the square pattern hides the destination from a quick glance. Scammers take advantage of that gap with <strong>QR code phishing</strong>, often called <strong>quishing</strong>. This guide explains how these scams work, where fake codes appear, and how to check a QR destination before you trust it.</p>
+
+        <h2>1. What is QR code phishing (quishing)?</h2>
+        <p>Quishing is phishing that uses a QR code as the delivery mechanism. Instead of asking you to click a visible link, a message or physical sign asks you to scan a code. The code may contain a URL that leads to a look-alike website, a payment destination, a file, or another action. The QR pattern itself is not proof that the destination is legitimate.</p>
+        <p>The Canadian Centre for Cyber Security describes several QR-related attack patterns, including cloned codes, malicious links, codes placed in public locations, and QR codes embedded in phishing messages. The <a href="https://www.cyber.gc.ca/en/guidance/security-considerations-qr-codes-itsap00141" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security's QR code security guidance</a> is a useful reference for understanding these risks.</p>
+        <p>It is important to separate the QR code from what happens next. Decoding a QR symbol does not, by itself, prove that a phone has been compromised. The risk usually comes from following the encoded destination, entering information, downloading an app or file, joining an untrusted network, or approving an action without checking it.</p>
+
+        <h2>2. Where do fake QR codes appear?</h2>
+        <p>A fraudulent QR code can be placed anywhere a person expects to find a legitimate one. Common examples include:</p>
+        <ul>
+            <li><strong>Parking meters and payment signs:</strong> A sticker can cover the official code and send payments to a different destination.</li>
+            <li><strong>Restaurant menus and public posters:</strong> A replacement code can imitate a venue's menu, promotion, survey, or WiFi sign.</li>
+            <li><strong>Unexpected emails and text messages:</strong> A message may claim that a delivery failed, an account needs attention, or a payment must be completed urgently.</li>
+            <li><strong>Letters, invoices, and packages:</strong> A QR code may be presented as a convenient way to verify a document, pay a bill, or claim a parcel.</li>
+            <li><strong>Online images and social posts:</strong> A code shown in a digital message can hide a destination just as easily as a printed one.</li>
+        </ul>
+        <p>The U.S. Federal Trade Commission has warned about scammers placing their own QR stickers over legitimate parking codes and sending unexpected QR codes by email or text. Its <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" target="_blank" rel="noopener noreferrer">consumer alert about harmful QR links</a> explains how fake sites can capture information entered after a scan. The FBI has also documented QR-code tampering used to redirect people to sites that collect login and financial details in its <a href="https://www.ic3.gov/PSA/2022/PSA220118" target="_blank" rel="noopener noreferrer">public service announcement on QR-code payment and credential scams</a>.</p>
+
+        <h2>3. How a QR phishing scam usually works</h2>
+        <ol>
+            <li><strong>Create a reason to scan.</strong> The scammer uses a familiar setting or an urgent message, such as a parking payment, delivery update, account warning, or event registration.</li>
+            <li><strong>Hide the destination in the code.</strong> The QR image encodes a web address or another action, so the destination is not immediately readable from the printed pattern.</li>
+            <li><strong>Send the visitor to a deceptive destination.</strong> The page may copy the branding of a bank, delivery company, employer, government service, or local business.</li>
+            <li><strong>Ask for something valuable.</strong> The page may request a password, one-time code, payment-card details, personal information, or an app download.</li>
+            <li><strong>Use the information or payment.</strong> If the visitor trusts the page, the attacker may use the submitted information to access an account or redirect money.</li>
+        </ol>
+        <div class="callout-box">
+            <div class="callout-title">A useful warning sign: urgency plus an unexpected request</div>
+            <p>Pause when a QR code claims that you must act immediately to avoid a fine, restore an account, receive a parcel, or prevent a service from being suspended. Verify the request through the organization's official website or a phone number you already trust—not through contact details supplied in the suspicious message.</p>
+        </div>
+
+        <h2>4. How to check a QR code before opening it</h2>
+        <p>You do not need to decode every QR code manually. Most modern phone cameras show a link preview or action prompt before opening the destination. Use that pause to check whether the link matches the context.</p>
+        <figure class="article-content-image">
+            <img src="/posts/images/qr-code-phishing-safety-tips.svg" alt="QR code phishing safety tips: verify the source, inspect the destination link, use trusted scanning tools, avoid unknown links, and protect personal data" width="1200" height="700" loading="lazy" decoding="async">
+            <figcaption>Five practical checks can help you avoid QR-code phishing and suspicious destinations.</figcaption>
+        </figure>
+        <ol>
+            <li><strong>Check the physical code.</strong> Look for stickers placed over another code, damaged edges, mismatched printing, or a sign that seems out of place. If a payment or menu code looks altered, ask the business to confirm it.</li>
+            <li><strong>Preview the full destination.</strong> Use the camera built into your phone where possible. Read the displayed domain before tapping the prompt. Do not treat the QR pattern or a familiar logo as proof of authenticity.</li>
+            <li><strong>Read the domain carefully.</strong> Look for misspellings, extra words, substituted characters, or a domain that only resembles the real organization. For example, a familiar brand name appearing somewhere in a long URL does not mean the registered domain belongs to that brand.</li>
+            <li><strong>Be cautious with shortened links and redirects.</strong> If the preview hides the final destination or you cannot confidently identify the site, do not continue. Navigate to the organization's known website yourself instead.</li>
+            <li><strong>Do not rely on HTTPS alone.</strong> HTTPS encrypts the connection, but phishing sites can also use HTTPS. You still need to verify the domain and the reason the page is asking for information.</li>
+            <li><strong>Verify payments independently.</strong> Check the merchant name and amount on the payment page or terminal. If the payee is unexpected, stop and confirm with staff using a trusted method.</li>
+            <li><strong>Avoid unexpected downloads and permissions.</strong> Do not install an app from a QR-linked page or approve device permissions simply because the page asks you to.</li>
+            <li><strong>Use your phone's built-in camera.</strong> Avoid unfamiliar scanner apps that request broad permissions or provide no clear reason for needing access.</li>
+        </ol>
+        <p>The UK's National Cyber Security Centre also recommends extra caution with QR codes received in emails and messages, and advises using the QR scanner built into the phone. See its guidance, <a href="https://www.ncsc.gov.uk/sites/default/files/2026-11/QR-Codes---whats-the-real-risk.pdf" target="_blank" rel="noopener noreferrer">QR Codes: What's the Real Risk?</a></p>
+
+        <h2>5. What to do if you already scanned a suspicious code</h2>
+        <p>Scanning a code and opening a page does not automatically mean your accounts or device are compromised. What matters is what you did after the page opened. Take the following steps based on the situation:</p>
+        <ul>
+            <li><strong>You opened the page but entered nothing:</strong> Close the tab. Do not download files, approve notifications, install profiles, or accept unexpected prompts. Keep your phone and browser updated.</li>
+            <li><strong>You entered a password:</strong> Open the genuine service by typing its known address or using its official app. Change the exposed password, change it anywhere else it was reused, and enable multifactor authentication. Review recent sign-in activity and active sessions.</li>
+            <li><strong>You entered a one-time code or approved a sign-in:</strong> Contact the affected service through its official support channel immediately. Revoke unfamiliar sessions and review account recovery settings.</li>
+            <li><strong>You entered payment details:</strong> Contact your bank or card issuer using the number on your card or its official website. Ask them to review the transaction and secure the payment method.</li>
+            <li><strong>You downloaded or installed something:</strong> Do not open it. Remove suspicious downloads or apps using your device's normal security settings, run the device's trusted security checks, and seek help from the device maker or your organization's IT team if this is a work device.</li>
+        </ul>
+        <p>If you suspect fraud, preserve the message, URL, receipt, or a photograph of the altered sign where safe to do so. Report it to the relevant organization and the appropriate fraud-reporting authority in your country.</p>
+
+        <h2>6. Advice for businesses that display QR codes</h2>
+        <p>Businesses can reduce confusion by making their official QR codes easy to recognize and by checking that displayed codes have not been replaced.</p>
+        <ul>
+            <li><strong>Use a domain customers can verify.</strong> When a QR code opens a website, use a domain that clearly belongs to your business and publish the same destination on your official website.</li>
+            <li><strong>Make the purpose clear.</strong> Add a short label such as “View our menu” or “Join guest WiFi” so customers know what to expect before scanning.</li>
+            <li><strong>Inspect printed codes regularly.</strong> Check parking signs, tables, windows, counters, and posters for unauthorized stickers or replacement labels.</li>
+            <li><strong>Train staff to verify suspicious replacements.</strong> Give employees a simple way to confirm the correct destination and replace damaged signage.</li>
+            <li><strong>Keep payment instructions separate from pressure tactics.</strong> Do not ask customers to scan an unexpected code to avoid an immediate penalty or disclose unrelated personal details.</li>
+            <li><strong>Test the customer journey.</strong> Scan the code with more than one device, confirm the domain and page content, and verify that the destination still belongs to your business.</li>
+        </ul>
+        <p>A QR generator creates the symbol that represents the data you provide; it cannot certify that a destination is safe, that a printed sign has not been tampered with, or that a payment recipient is genuine. Businesses remain responsible for checking the destination and protecting the physical placement of their codes.</p>
+
+        <h2>7. QR code safety and QR code privacy are related—but different</h2>
+        <p>There are two separate questions worth asking:</p>
+        <ul>
+            <li><strong>Is the destination trustworthy?</strong> This is the scanning-safety question. Verify the domain, the source of the code, and the action requested by the page.</li>
+            <li><strong>What information does the generator receive?</strong> This is the creation-privacy question. A browser-based generator may create a QR code locally without sending the entered content to a generation server, but that does not make the encoded destination safe to visit.</li>
+        </ul>
+        <p>For example, a locally generated QR code can still point to a phishing website if someone deliberately enters a malicious URL. Conversely, a legitimate restaurant menu can still be served through a generator or tracking service whose data practices deserve review. Do not confuse private QR creation with destination verification.</p>
+        <p>If you are sharing WiFi access, our separate guide explains what a WiFi QR code reveals and why the encoded password is not encrypted: <a href="/posts/is-it-safe-to-put-wifi-password-in-qr-code">Is It Safe to Put Your WiFi Password in a QR Code?</a> For a deeper look at browser-side processing and its privacy boundaries, see <a href="/posts/how-we-secured-digital-menu-qr-codes-canvas-sanitization">our guide to client-side Canvas image processing</a>.</p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item"><div class="faq-question">Can scanning a QR code infect my phone immediately?</div><p>Decoding a QR code does not automatically mean your phone is infected. The risk depends on what happens next, such as opening a malicious website, entering credentials, downloading an app, or approving a sensitive action. Keep your device updated and inspect the destination before proceeding.</p></div>
+        <div class="faq-item"><div class="faq-question">What does quishing mean?</div><p>Quishing is QR code phishing. A scammer uses a QR code to hide or deliver a malicious link and persuade someone to visit a fake website or disclose sensitive information.</p></div>
+        <div class="faq-item"><div class="faq-question">Is a QR code safe if the destination uses HTTPS?</div><p>Not necessarily. HTTPS encrypts the connection to a website, but it does not prove that the website is genuine or trustworthy. Check the exact domain and verify the request through a trusted channel.</p></div>
+        <div class="faq-item"><div class="faq-question">Should I use a separate QR scanner app?</div><p>For ordinary scanning, start with the camera app built into your phone. Be cautious about unfamiliar scanner apps that request broad permissions or have unclear publishers.</p></div>
+        <div class="faq-item"><div class="faq-question">What should I do after scanning a suspicious QR code?</div><p>Close the page, do not enter information or download anything, and do not approve unexpected prompts. If you entered a password, change it from the genuine service using a trusted route. If you exposed payment details, contact your bank promptly.</p></div>
+
+        <h2>Conclusion</h2>
+        <p>QR codes are useful shortcuts, but they do not reveal their destination at a glance and they cannot prove who created or placed them. Treat an unexpected QR code like an unfamiliar link: check the source, preview the destination, verify the domain, and pause before sharing credentials or making a payment. When something feels urgent or out of context, use the organization's official website or a trusted contact method instead.</p>
+        <p>Good QR security combines careful scanning habits, trustworthy destinations, secure devices, and responsible code placement. Convenience is valuable—but it should never replace verification.</p>
+    </article>
+</main>
+<footer class="border-t border-slate-800/80 bg-slate-950 py-8 px-4 text-xs text-slate-300 text-center">
+    <p>© 2026 MatrixQR Studio. All rights reserved.</p>
+    <div class="flex flex-wrap justify-center items-center gap-2 py-2">
+        <a href="https://www.matrixqr.cc/" class="font-medium text-slate-300 hover:text-cyan-400">Main Studio</a><span class="text-slate-700">|</span>
+        <a href="/sitemap/" class="font-medium text-slate-300 hover:text-cyan-400">All Articles</a><span class="text-slate-700">|</span>
+        <a href="https://menu.matrixqr.cc/" class="text-cyan-400 hover:underline">Digital Menu QR</a><span class="text-slate-700">|</span>
+        <a href="/posts/privacy-policy" class="hover:text-cyan-400">Privacy Policy</a>
+    </div>
+</footer>
+<script src="/script.js"></script>
+<script>if(typeof lucide!=="undefined"){lucide.createIcons();}</script>
+</body>
+</html>
