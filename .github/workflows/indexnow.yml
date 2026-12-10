@@ -31,6 +31,7 @@ jobs:
           node <<'NODE'
           const { execFileSync } = require('node:child_process');
           const fs = require('node:fs');
+          const { getLinksByRel } = require('./scripts/html-link-utils');
 
           const before = process.env.BEFORE_SHA;
           const after = process.env.AFTER_SHA;
@@ -38,29 +39,29 @@ jobs:
           const changedFiles = zeroSha
             ? []
             : execFileSync('git', ['diff', '--name-only', before, after, '--', 'index.html', 'posts/**/*.html'], { encoding: 'utf8' })
-                .split(/\r?\n/)
+                .split(/\\r?\\n/)
                 .filter(Boolean);
 
           const urls = new Set();
           for (const file of changedFiles) {
             if (!fs.existsSync(file) || !file.endsWith('.html')) continue;
             const html = fs.readFileSync(file, 'utf8');
-            const match = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["'][^>]*>/i)
-              || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["'][^>]*>/i);
-            if (!match) {
-              console.error(`Skipping ${file}: canonical URL not found.`);
+            const canonicals = getLinksByRel(html, 'canonical');
+            if (canonicals.length !== 1) {
+              console.error(`Skipping ${file}: expected exactly one canonical URL, found ${canonicals.length}.`);
               continue;
             }
             try {
-              const url = new URL(match[1]);
+              const url = new URL(canonicals[0]);
               if (url.protocol === 'https:' && url.hostname === 'blog.matrixqr.cc') urls.add(url.href);
+              else console.error(`Skipping ${file}: canonical URL is outside the approved HTTPS blog origin.`);
             } catch {
               console.error(`Skipping ${file}: invalid canonical URL.`);
             }
           }
 
           const result = [...urls];
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `url_list=${JSON.stringify(result)}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `url_list=${JSON.stringify(result)}\\n`);
           console.log(result.length ? `Prepared ${result.length} changed canonical URL(s).` : 'No changed canonical URLs to submit.');
           NODE
 
@@ -79,8 +80,8 @@ jobs:
           };
           process.stdout.write(JSON.stringify(payload));
           NODE
-          curl --fail-with-body --silent --show-error \
-            -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
+          curl --fail-with-body --silent --show-error \\
+            -X POST "https://api.indexnow.org/indexnow" \\
+            -H "Content-Type: application/json; charset=utf-8" \\
             --data-binary @/tmp/indexnow-payload.json
           echo "IndexNow accepted the changed canonical URL submission."
