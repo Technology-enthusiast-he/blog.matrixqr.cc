@@ -5,16 +5,17 @@ const os = require("os");
 const path = require("path");
 const { injectSponsor, walk } = require("./inject-sponsor");
 
-test("inserts a single Sponsor link immediately before the footer", () => {
+test("inserts a single compact Sponsor link immediately before the footer", () => {
     const source = "<html><body><main>Content</main><footer>Footer</footer></body></html>";
     const result = injectSponsor(source);
 
     assert.ok(result.indexOf('aria-label="Sponsor"') < result.indexOf("<footer>"));
-    assert.doesNotMatch(result, /<h[1-6][^>]*>Sponsor<\/h[1-6]>/);
-    assert.match(result, /href="https:\/\/replikasaatblog\.com\/"[^>]*rel="sponsored noopener noreferrer"/);
-    assert.match(result, /<a[^>]*>\s*<span aria-hidden="true" class="h-7 w-1 rounded-full bg-cyan-300"><\/span>\s*Sponsor\s*<\/a>/);
+    assert.doesNotMatch(result, /<h[1-6][^>]*>Sponsor<\\/h[1-6]>/);
+    assert.match(result, /href="https:\\/\\/replikasaatblog\\.com\\/"[^>]*rel="sponsored noopener noreferrer"/);
+    assert.match(result, /<section class="w-full pb-6"[^>]*>[\\s\\S]*<div class="max-w-7xl mx-auto px-6 flex justify-end">[\\s\\S]*<div class="w-full lg:w-\\[calc\\(33\\.333333%_-_2rem\\)\\] rounded-2xl border border-slate-800\\/80 bg-\\[#080d1a\\]\\/70 px-5 py-4 sm:px-6">/);
+    assert.match(result, /<a[^>]*>\\s*<span aria-hidden="true" class="h-7 w-1 rounded-full bg-cyan-300"><\\/span>\\s*Sponsor\\s*<\\/a>/);
     assert.doesNotMatch(result, /↗/);
-    assert.doesNotMatch(result, /replikasaatblog\.com<\/a>/);
+    assert.doesNotMatch(result, /replikasaatblog\\.com<\\/a>/);
 });
 
 test("is idempotent and does not duplicate the Sponsor block", () => {
