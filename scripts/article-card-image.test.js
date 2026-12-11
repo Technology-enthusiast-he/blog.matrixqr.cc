@@ -109,7 +109,7 @@ test("generates Latest Articles markup with a real mobile-first card layout", ()
     fs.mkdirSync(scriptsDir, { recursive: true });
 
     try {
-        for (const file of ["update-homepage.js", "article-categories.js", "article-card-image.js"]) {
+        for (const file of ["update-homepage.js", "generate-pagination.js", "article-categories.js", "article-card-image.js", "article-marquee.js"]) {
             fs.copyFileSync(path.join(__dirname, file), path.join(scriptsDir, file));
         }
 
@@ -122,19 +122,23 @@ test("generates Latest Articles markup with a real mobile-first card layout", ()
         }], null, 2));
 
         const markers = [
+            "<!-- Section 1: Featured & Recommendation -->",
             "<!-- AUTO-SECURITY-START --><!-- AUTO-SECURITY-END -->",
             "<!-- AUTO-MENU-START --><!-- AUTO-MENU-END -->",
+            "<!-- Section 4: Latest Articles -->",
             "<!-- AUTO-POSTS-START --><!-- AUTO-POSTS-END -->",
             "<!-- AUTO-ARTICLE-MARQUEE-START --><!-- AUTO-ARTICLE-MARQUEE-END -->",
             "<!-- AUTO-FEATURED-IMAGE-START --><!-- AUTO-FEATURED-IMAGE-END -->"
         ];
         fs.writeFileSync(path.join(tempRoot, "index.html"), markers.join("\n"));
 
-        const result = spawnSync(process.execPath, [path.join(scriptsDir, "update-homepage.js")], {
-            cwd: tempRoot,
-            encoding: "utf8"
-        });
-        assert.equal(result.status, 0, result.stderr || result.stdout);
+        for (const script of ["update-homepage.js", "generate-pagination.js"]) {
+            const result = spawnSync(process.execPath, [path.join(scriptsDir, script)], {
+                cwd: tempRoot,
+                encoding: "utf8"
+            });
+            assert.equal(result.status, 0, `${script}: ${result.stderr || result.stdout}`);
+        }
 
         const generated = fs.readFileSync(path.join(tempRoot, "index.html"), "utf8");
         const latestStart = generated.indexOf("<!-- AUTO-POSTS-START -->");
