@@ -86,20 +86,23 @@ function createArticleCard(post) {
     const dateValue = String(post.datePublished || "");
     const datetime = escapeHtml(dateValue.slice(0, 10));
     const date = formatDate(dateValue);
+    const imageHtml = renderArticleCardImage(post, {
+        containerClass: "homepage-latest-card-image w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950"
+    });
 
     return `
-<article class="flex items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 hover:border-cyan-500/40 rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
-    ${renderArticleCardImage(post)}
-    <div class="min-w-0 flex-1 space-y-3">
+<article class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row items-stretch md:items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 hover:border-cyan-500/40 rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80 homepage-latest-card">
+    ${imageHtml}
+    <div class="w-full md:w-auto min-w-0 max-w-full flex-1 space-y-3 homepage-latest-card-content">
         <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="text-cyan-400 font-semibold uppercase tracking-wider bg-cyan-500/10 px-2.5 py-0.5 rounded-md border border-cyan-500/20">Article</span>
             <span class="text-slate-400">•</span>
             <time datetime="${datetime}" class="text-slate-400 font-mono">${date}</time>
         </div>
-        <h3 class="text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
+        <h3 class="break-words [overflow-wrap:anywhere] text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
             <a href="${url}">${title}</a>
         </h3>
-        <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">${description}</p>
+        <p class="break-words [overflow-wrap:anywhere] text-slate-400 text-sm leading-relaxed line-clamp-3">${description}</p>
     </div>
 </article>`;
 }
