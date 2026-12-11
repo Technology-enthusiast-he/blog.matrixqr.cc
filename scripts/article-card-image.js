@@ -41,7 +41,7 @@ function renderArticleCardImage(post, options = {}) {
     const width = Number.isInteger(options.width) && options.width > 0 ? options.width : 640;
     const height = Number.isInteger(options.height) && options.height > 0 ? options.height : 360;
     const containerClass = options.containerClass ||
-        "block aspect-video overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950";
+        "w-[36%] max-w-[180px] shrink-0 aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950";
 
     const media = image
         ? '<img src="' + escapeHtml(image) + '" alt="' + alt + '" width="' + width +
