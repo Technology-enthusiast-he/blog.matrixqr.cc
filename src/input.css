@@ -483,3 +483,37 @@ body > header a > .bg-gradient-to-br svg * {
     flex: 0 0 auto !important;
   }
 }
+
+
+/* Generated article-card content must remain inside its card at every
+   compact viewport. This explicit layout guard complements the Tailwind
+   utilities emitted from the JavaScript card templates. */
+@media (max-width: 1279px) {
+  body > div[class~="lg:grid-cols-12"] main article {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body > div[class~="lg:grid-cols-12"] main article > div {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body > div[class~="lg:grid-cols-12"] main article h3,
+  body > div[class~="lg:grid-cols-12"] main article h3 a,
+  body > div[class~="lg:grid-cols-12"] main article p {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+
+  body > div[class~="lg:grid-cols-12"] main article img {
+    max-width: 100% !important;
+  }
+}
