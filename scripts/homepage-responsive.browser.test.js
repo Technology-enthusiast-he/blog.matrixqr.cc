@@ -142,8 +142,9 @@ async function inspectLayout(page, width, expectedDirection) {
   try {
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
-    page.on("request", request => {
-      if (!request.url().startsWith(url)) request.abort().catch(() => {});
+    await page.route("**/*", route => {
+      if (route.request().url().startsWith(url)) return route.continue();
+      return route.abort();
     });
 
     const response = await page.goto(url, { waitUntil: "networkidle" });
