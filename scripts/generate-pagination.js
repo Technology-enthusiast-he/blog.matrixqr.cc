@@ -18,6 +18,7 @@ const SECTION_4 = "<!-- Section 4: Latest Articles -->";
 
 const GENERATED_MARKER = "<!-- AUTO-GENERATED-PAGINATION-PAGE -->";
 const { renderArticleMarquee } = require("./article-marquee");
+const { renderArticleCardImage } = require("./article-card-image");
 
 function normalizeUrl(value) {
     if (!value) return "";
@@ -88,6 +89,7 @@ function createArticleCard(post) {
 
     return `
 <article class="bg-[#080d1a]/60 border border-slate-800/80 hover:border-cyan-500/40 rounded-2xl p-6 transition-all duration-300 space-y-3 group hover:bg-[#0a1128]/80">
+    ${renderArticleCardImage(post)}
     <div class="flex items-center gap-2 text-xs">
         <span class="text-cyan-400 font-semibold uppercase tracking-wider bg-cyan-500/10 px-2.5 py-0.5 rounded-md border border-cyan-500/20">Article</span>
         <span class="text-slate-400">•</span>

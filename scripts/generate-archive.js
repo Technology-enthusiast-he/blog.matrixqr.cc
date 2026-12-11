@@ -8,6 +8,7 @@ const POSTS_FILE = path.join(ROOT, "posts.json");
 
 const SITE_URL = "https://blog.matrixqr.cc";
 const { normalizeCategory, CATEGORIES: CATEGORY_MAP } = require("./article-categories");
+const { renderArticleCardImage } = require("./article-card-image");
 const PAGE_SIZE = 6;
 
 const ARCHIVE_START = "<!-- AUTO-ARCHIVE-START -->";
@@ -104,6 +105,7 @@ function createCard(post) {
 
     return `
         <article class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition-colors hover:border-cyan-500/50">
+            ${renderArticleCardImage(post, { containerClass: "mb-4 block aspect-video overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950" })}
             <div class="mb-3 flex flex-wrap items-center gap-2">
                 <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
                     ${escapeHtml(info.label)}

@@ -5,6 +5,7 @@ const ROOT = path.join(__dirname, "..");
 const POSTS_FILE = path.join(ROOT, "posts.json");
 const INDEX_FILE = path.join(ROOT, "index.html");
 const { normalizeCategory } = require("./article-categories");
+const { renderArticleCardImage } = require("./article-card-image");
 
 const SECURITY_START = "<!-- AUTO-SECURITY-START -->";
 const SECURITY_END = "<!-- AUTO-SECURITY-END -->";
@@ -17,6 +18,10 @@ const LATEST_END = "<!-- AUTO-POSTS-END -->";
 
 const MARQUEE_START = "<!-- AUTO-ARTICLE-MARQUEE-START -->";
 const MARQUEE_END = "<!-- AUTO-ARTICLE-MARQUEE-END -->";
+
+const FEATURED_IMAGE_START = "<!-- AUTO-FEATURED-IMAGE-START -->";
+const FEATURED_IMAGE_END = "<!-- AUTO-FEATURED-IMAGE-END -->";
+const FEATURED_POST_URL = "/posts/can-you-recommend-a-qr-code-generator-that-allows-customization";
 
 const MAX_POSTS_PER_SECTION = 6;
 const SITE_ORIGIN = "https://blog.matrixqr.cc";
@@ -154,6 +159,7 @@ function createArticleCard(post, type = "Article") {
 
     return `
                     <article class="bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-6 transition-all duration-300 space-y-3 group hover:bg-[#0a1128]/80">
+                        ${renderArticleCardImage(post)}
                         <div class="flex items-center gap-2 text-xs">
                             <span class="${badgeClass}">
                                 ${escapeHtml(type)}
@@ -252,7 +258,8 @@ for (const [startMarker, endMarker] of [
     [SECURITY_START, SECURITY_END],
     [MENU_START, MENU_END],
     [LATEST_START, LATEST_END],
-    [MARQUEE_START, MARQUEE_END]
+    [MARQUEE_START, MARQUEE_END],
+    [FEATURED_IMAGE_START, FEATURED_IMAGE_END]
 ]) {
     if (!findMarkerRange(html, startMarker, endMarker)) {
         console.error(
@@ -263,6 +270,18 @@ for (const [startMarker, endMarker] of [
         process.exit(1);
     }
 }
+
+const featuredPost = posts.find((post) => normalizeUrl(post.url) === normalizeUrl(FEATURED_POST_URL));
+const featuredImageHtml = featuredPost
+    ? renderArticleCardImage(featuredPost, {
+        loading: "eager",
+        fetchPriority: "high",
+        width: 1200,
+        height: 675,
+        containerClass: "block aspect-video overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950"
+    })
+    : "";
+html = replaceMarkerContent(html, FEATURED_IMAGE_START, FEATURED_IMAGE_END, featuredImageHtml);
 
 // Remove ALL automatic areas temporarily when collecting
 // manually existing homepage links.
