@@ -25,9 +25,11 @@
     "test:images": "node --test scripts/validate-images.test.js",
     "test:article-marquee": "node --test scripts/article-marquee.test.js scripts/article-marquee-pagination.test.js",
     "test:article-cards": "node --test scripts/article-card-image.test.js",
-    "test:article-images": "node --test scripts/article-image-extractor.test.js scripts/article-card-image.test.js"
+    "test:article-images": "node --test scripts/article-image-extractor.test.js scripts/article-card-image.test.js",
+    "test:homepage-browser": "node scripts/homepage-responsive.browser.test.js"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.1"
+    "tailwindcss": "^3.4.1",
+    "playwright": "1.65.2"
   }
 }
