@@ -41,7 +41,7 @@ function renderArticleCardImage(post, options = {}) {
     const width = Number.isInteger(options.width) && options.width > 0 ? options.width : 640;
     const height = Number.isInteger(options.height) && options.height > 0 ? options.height : 360;
     const containerClass = options.containerClass ||
-        "w-[42%] min-w-[128px] max-w-[220px] shrink-0 aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950";
+        "w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950";
 
     const media = image
         ? '<img src="' + escapeHtml(image) + '" alt="' + alt + '" width="' + width +
