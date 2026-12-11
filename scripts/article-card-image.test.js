@@ -64,6 +64,14 @@ test("supports the single eager, high-priority featured image", () => {
 });
 
 
+test("keeps generated cards within mobile width and wraps long text inside the card", () => {
+    const generator = fs.readFileSync(path.join(__dirname, "update-homepage.js"), "utf8");
+    assert.ok(generator.includes('class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row'));
+    assert.ok(generator.includes('class="w-full min-w-0 max-w-full flex-1 space-y-3"'));
+    assert.ok(generator.includes('class="break-words [overflow-wrap:anywhere] text-lg'));
+    assert.ok(generator.includes('class="break-words [overflow-wrap:anywhere] text-slate-400 text-sm'));
+});
+
 test("keeps article cards stacked on mobile and horizontal from medium screens", () => {
     const expected = "flex flex-col md:flex-row items-stretch md:items-start gap-4";
     for (const file of [
