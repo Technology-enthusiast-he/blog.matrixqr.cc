@@ -77,7 +77,7 @@ test("homepage generation ignores article links inside the generated marquee and
     ];
     fs.writeFileSync(path.join(root, "posts.json"), JSON.stringify(posts, null, 2));
     const homepage = '<!doctype html><html><body>' +
-        '<!-- Section 1: Featured & Recommendation --><section><a href="/posts/manual">Manual</a></section>' +
+        '<!-- Section 1: Featured & Recommendation --><section><div><!-- AUTO-FEATURED-IMAGE-START --><!-- AUTO-FEATURED-IMAGE-END --></div><a href="/posts/manual">Manual</a></section>' +
         '<!-- AUTO-SECURITY-START --><a href="/posts/security">Old security card</a><!-- AUTO-SECURITY-END -->' +
         '<!-- AUTO-MENU-START --><a href="/posts/menu">Old menu card</a><!-- AUTO-MENU-END -->' +
         '<!-- Section 4: Latest Articles --><!-- AUTO-POSTS-START --><a href="/posts/general">Old latest card</a><!-- AUTO-POSTS-END -->' +
