@@ -8,6 +8,7 @@ const CATEGORY_ROOT = path.join(ROOT, "category");
 const HTML_SITEMAP_FILE = path.join(ROOT, "sitemap", "index.html");
 const SITE_URL = "https://blog.matrixqr.cc";
 const { CATEGORY_NAMES } = require("./article-categories");
+const { renderArticleCardImage } = require("./article-card-image");
 
 const CATEGORY_INFO = {
     "QR Code Security & Privacy": {
@@ -46,13 +47,16 @@ function articleCard(post) {
     const href = new URL(post.url, SITE_URL).pathname;
     const date = String(post.datePublished || "").slice(0, 10);
     return `
-        <article class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition-colors hover:border-cyan-500/50">
-            <time class="text-xs text-slate-500" datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>
-            <h2 class="mt-3 text-lg font-semibold text-white transition-colors group-hover:text-cyan-300">
-                <a href="${escapeHtml(href)}">${escapeHtml(post.title)}</a>
-            </h2>
-            <p class="mt-2 text-sm leading-6 text-slate-400">${escapeHtml(post.description)}</p>
-            <a href="${escapeHtml(href)}" class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300">Read article <span aria-hidden="true">→</span></a>
+        <article class="group flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-4 transition-colors hover:border-cyan-500/50">
+            ${renderArticleCardImage(post)}
+            <div class="min-w-0 flex-1">
+                <time class="text-xs text-slate-500" datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>
+                <h2 class="mt-2 text-base font-semibold text-white transition-colors group-hover:text-cyan-300">
+                    <a href="${escapeHtml(href)}">${escapeHtml(post.title)}</a>
+                </h2>
+                <p class="mt-2 text-sm leading-5 text-slate-400 line-clamp-3">${escapeHtml(post.description)}</p>
+                <a href="${escapeHtml(href)}" class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300">Read article <span aria-hidden="true">→</span></a>
+            </div>
         </article>`;
 }
 

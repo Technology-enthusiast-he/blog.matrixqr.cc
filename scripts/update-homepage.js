@@ -5,6 +5,7 @@ const ROOT = path.join(__dirname, "..");
 const POSTS_FILE = path.join(ROOT, "posts.json");
 const INDEX_FILE = path.join(ROOT, "index.html");
 const { normalizeCategory } = require("./article-categories");
+const { renderArticleCardImage } = require("./article-card-image");
 
 const SECURITY_START = "<!-- AUTO-SECURITY-START -->";
 const SECURITY_END = "<!-- AUTO-SECURITY-END -->";
@@ -17,6 +18,16 @@ const LATEST_END = "<!-- AUTO-POSTS-END -->";
 
 const MARQUEE_START = "<!-- AUTO-ARTICLE-MARQUEE-START -->";
 const MARQUEE_END = "<!-- AUTO-ARTICLE-MARQUEE-END -->";
+
+const FEATURED_IMAGE_START = "<!-- AUTO-FEATURED-IMAGE-START -->";
+const FEATURED_IMAGE_END = "<!-- AUTO-FEATURED-IMAGE-END -->";
+const FEATURED_POST_URL = "/posts/can-you-recommend-a-qr-code-generator-that-allows-customization";
+const MANUAL_CARD_IMAGE_MARKERS = [
+    { url: "/posts/2026-10/introducing-matrixqr-url-generator", start: "<!-- AUTO-CARD-URL-GENERATOR-IMAGE-START -->", end: "<!-- AUTO-CARD-URL-GENERATOR-IMAGE-END -->" },
+    { url: "/posts/how-we-secured-digital-menu-qr-codes-canvas-sanitization", start: "<!-- AUTO-CARD-CANVAS-IMAGE-START -->", end: "<!-- AUTO-CARD-CANVAS-IMAGE-END -->" },
+    { url: "/posts/custom-qr-code-generator-logo", start: "<!-- AUTO-CARD-CUSTOM-LOGO-IMAGE-START -->", end: "<!-- AUTO-CARD-CUSTOM-LOGO-IMAGE-END -->" },
+    { url: "/posts/image-to-qr-menu-guide", start: "<!-- AUTO-CARD-MENU-GUIDE-IMAGE-START -->", end: "<!-- AUTO-CARD-MENU-GUIDE-IMAGE-END -->" }
+];
 
 const MAX_POSTS_PER_SECTION = 6;
 const SITE_ORIGIN = "https://blog.matrixqr.cc";
@@ -153,22 +164,25 @@ function createArticleCard(post, type = "Article") {
     }
 
     return `
-                    <article class="bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-6 transition-all duration-300 space-y-3 group hover:bg-[#0a1128]/80">
-                        <div class="flex items-center gap-2 text-xs">
-                            <span class="${badgeClass}">
-                                ${escapeHtml(type)}
-                            </span>
-                            <span class="text-slate-400">•</span>
-                            <time datetime="${datetime}" class="text-slate-400 font-mono">${date}</time>
+                    <article class="flex items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
+                        ${renderArticleCardImage(post)}
+                        <div class="min-w-0 flex-1 space-y-3">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="${badgeClass}">
+                                    ${escapeHtml(type)}
+                                </span>
+                                <span class="text-slate-400">•</span>
+                                <time datetime="${datetime}" class="text-slate-400 font-mono">${date}</time>
+                            </div>
+
+                            <h3 class="text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                                <a href="${url}">${title}</a>
+                            </h3>
+
+                            <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">
+                                ${description}
+                            </p>
                         </div>
-
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
-                            <a href="${url}">${title}</a>
-                        </h3>
-
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            ${description}
-                        </p>
                     </article>`;
 }
 
@@ -252,7 +266,8 @@ for (const [startMarker, endMarker] of [
     [SECURITY_START, SECURITY_END],
     [MENU_START, MENU_END],
     [LATEST_START, LATEST_END],
-    [MARQUEE_START, MARQUEE_END]
+    [MARQUEE_START, MARQUEE_END],
+    [FEATURED_IMAGE_START, FEATURED_IMAGE_END]
 ]) {
     if (!findMarkerRange(html, startMarker, endMarker)) {
         console.error(
@@ -262,6 +277,29 @@ for (const [startMarker, endMarker] of [
         console.error(endMarker);
         process.exit(1);
     }
+}
+
+const featuredPost = posts.find((post) => normalizeUrl(post.url) === normalizeUrl(FEATURED_POST_URL));
+const featuredImageHtml = featuredPost
+    ? renderArticleCardImage(featuredPost, {
+        loading: "eager",
+        fetchPriority: "high",
+        width: 640,
+        height: 480,
+        containerClass: "block w-full aspect-[4/3] overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950"
+    })
+    : "";
+html = replaceMarkerContent(html, FEATURED_IMAGE_START, FEATURED_IMAGE_END, featuredImageHtml);
+
+// Reuse each manually curated card's existing article image from posts.json.
+for (const marker of MANUAL_CARD_IMAGE_MARKERS) {
+    // Small isolated test fixtures and future optional homepage cards may omit
+    // some editorial markers; only process markers present in the source HTML.
+    if (!findMarkerRange(html, marker.start, marker.end)) continue;
+
+    const post = posts.find((item) => normalizeUrl(item.url) === normalizeUrl(marker.url));
+    const imageHtml = post ? renderArticleCardImage(post) : "";
+    html = replaceMarkerContent(html, marker.start, marker.end, imageHtml);
 }
 
 // Remove ALL automatic areas temporarily when collecting

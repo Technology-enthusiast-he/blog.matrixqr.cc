@@ -31,6 +31,8 @@ jobs:
           node --check scripts/article-source-files.js
           node --check scripts/article-source-files.test.js
           node --check scripts/generate-blog.js
+          node --check scripts/article-image-extractor.js
+          node --check scripts/article-image-extractor.test.js
           node --check scripts/generate-rss.js
           node --check scripts/generate-rss.test.js
           node --check scripts/generate-blog-dates.test.js
