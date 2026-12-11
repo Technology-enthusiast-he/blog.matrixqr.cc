@@ -130,7 +130,7 @@ function getPostUrl(post) {
     }
 }
 
-function createArticleCard(post, type = "Article") {
+function createArticleCard(post, type = "Article", variant = "standard") {
     const title = escapeHtml(post.title || "Untitled");
     const description = escapeHtml(post.description || "");
     const date = formatDate(post.datePublished || "");
@@ -163,10 +163,17 @@ function createArticleCard(post, type = "Article") {
             "hover:border-amber-500/40";
     }
 
+    const isLatestCard = variant === "latest";
+    const cardClass = isLatestCard ? " homepage-latest-card" : "";
+    const imageHtml = isLatestCard
+        ? renderArticleCardImage(post, { containerClass: "homepage-latest-card-image w-full aspect-[16/9] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950" })
+        : renderArticleCardImage(post);
+    const contentClass = isLatestCard ? "homepage-latest-card-content" : "";
+
     return `
-                    <article class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row items-stretch md:items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
-                        ${renderArticleCardImage(post)}
-                        <div class="w-full min-w-0 max-w-full flex-1 space-y-3">
+                    <article class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row items-stretch md:items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass}${cardClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
+                        ${imageHtml}
+                        <div class="w-full min-w-0 max-w-full flex-1 space-y-3 ${contentClass}">
                             <div class="flex flex-wrap items-center gap-2 text-xs">
                                 <span class="${badgeClass}">
                                     ${escapeHtml(type)}
@@ -480,7 +487,7 @@ const menuHtml = menuDisplayPosts
 const latestHtml = latestPosts
     .slice(0, MAX_POSTS_PER_SECTION)
     .map((post) =>
-        createArticleCard(post, "Article")
+        createArticleCard(post, "Article", "latest")
     )
     .join("\n");
 
