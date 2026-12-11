@@ -12,7 +12,7 @@ test("renders a same-site article image with accessible alt text and lazy loadin
         imageAlt: 'Guide "cover" & details'
     });
 
-    assert.match(html, /class="w-full md:w-\\[42%\\] min-w-0 md:min-w-\\[128px\\] max-w-none md:max-w-\\[220px\\] shrink-0 aspect-\\[16\\/9\\] md:aspect-\\[4\\/3\\]/);
+    assert.ok(html.includes('class="w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950"'));
     assert.match(html, /src="https:\/\/blog\.matrixqr\.cc\/posts\/images\/example\.webp"/);
     assert.match(html, /alt="Guide &quot;cover&quot; &amp; details"/);
     assert.match(html, /width="640" height="360" loading="lazy" decoding="async"/);
@@ -26,7 +26,7 @@ test("uses a consistent visual fallback when an article has no safe preview imag
         image: "https://images.example.com/cover.webp"
     });
 
-    assert.match(html, /class="w-full md:w-\\[42%\\] min-w-0 md:min-w-\\[128px\\] max-w-none md:max-w-\\[220px\\] shrink-0 aspect-\\[16\\/9\\] md:aspect-\\[4\\/3\\]/);
+    assert.ok(html.includes('class="w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950"'));
     assert.match(html, /MATRIXQR · ARTICLE/);
     assert.doesNotMatch(html, /<img\b/);
     assert.doesNotMatch(html, /images\.example\.com/);
