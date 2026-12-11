@@ -47,7 +47,7 @@ function articleCard(post) {
     const href = new URL(post.url, SITE_URL).pathname;
     const date = String(post.datePublished || "").slice(0, 10);
     return `
-        <article class="group flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-4 transition-colors hover:border-cyan-500/50">
+        <article class="group flex flex-col md:flex-row items-stretch md:items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-4 transition-colors hover:border-cyan-500/50">
             ${renderArticleCardImage(post)}
             <div class="min-w-0 flex-1">
                 <time class="text-xs text-slate-500" datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>
