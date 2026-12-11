@@ -10,7 +10,7 @@ function decodeHtmlEntities(value = "") {
 }
 
 function getAttribute(tag, name) {
-    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
         if (match[1].toLowerCase() === name.toLowerCase()) {
             return decodeHtmlEntities(match[2] ?? match[3] ?? match[4] ?? "");
         }
@@ -46,7 +46,7 @@ function getJsonLdImageCandidates(jsonLd) {
 
 function getBodyImageCandidates(html) {
     const candidates = [];
-    for (const match of html.matchAll(/<img\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
         const tag = match[0];
         const alt = getAttribute(tag, "alt");
         for (const attr of ["src", "data-src", "data-lazy-src", "data-original", "data-original-src"]) {
@@ -56,7 +56,7 @@ function getBodyImageCandidates(html) {
         const srcset = getAttribute(tag, "srcset") || getAttribute(tag, "data-srcset");
         if (srcset) {
             for (const item of srcset.split(",")) {
-                const value = item.trim().split(/\\s+/)[0];
+                const value = item.trim().split(/\s+/)[0];
                 if (value) candidates.push({ value, alt });
             }
         }
@@ -67,7 +67,7 @@ function getBodyImageCandidates(html) {
 function getArticleImage(html, jsonLd, canonical, title) {
     const ogImage = [];
     const twitterImage = [];
-    for (const match of html.matchAll(/<meta\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
         const tag = match[0];
         const property = getAttribute(tag, "property").toLowerCase();
         const name = getAttribute(tag, "name").toLowerCase();
@@ -99,7 +99,7 @@ function getArticleImage(html, jsonLd, canonical, title) {
 }
 
 function getMetaAlt(html) {
-    for (const match of html.matchAll(/<meta\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
         const tag = match[0];
         const property = getAttribute(tag, "property").toLowerCase();
         const name = getAttribute(tag, "name").toLowerCase();
