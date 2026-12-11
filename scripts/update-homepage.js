@@ -278,9 +278,9 @@ const featuredImageHtml = featuredPost
     ? renderArticleCardImage(featuredPost, {
         loading: "eager",
         fetchPriority: "high",
-        width: 1200,
-        height: 675,
-        containerClass: "block aspect-video overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950"
+        width: 640,
+        height: 480,
+        containerClass: "block w-full aspect-[4/3] overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950"
     })
     : "";
 html = replaceMarkerContent(html, FEATURED_IMAGE_START, FEATURED_IMAGE_END, featuredImageHtml);
