@@ -164,7 +164,7 @@ function createArticleCard(post, type = "Article") {
     }
 
     return `
-                    <article class="flex items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
+                    <article class="flex flex-col md:flex-row items-stretch md:items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
                         ${renderArticleCardImage(post)}
                         <div class="min-w-0 flex-1 space-y-3">
                             <div class="flex flex-wrap items-center gap-2 text-xs">
