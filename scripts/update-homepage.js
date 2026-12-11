@@ -293,6 +293,10 @@ html = replaceMarkerContent(html, FEATURED_IMAGE_START, FEATURED_IMAGE_END, feat
 
 // Reuse each manually curated card's existing article image from posts.json.
 for (const marker of MANUAL_CARD_IMAGE_MARKERS) {
+    // Small isolated test fixtures and future optional homepage cards may omit
+    // some editorial markers; only process markers present in the source HTML.
+    if (!findMarkerRange(html, marker.start, marker.end)) continue;
+
     const post = posts.find((item) => normalizeUrl(item.url) === normalizeUrl(marker.url));
     const imageHtml = post ? renderArticleCardImage(post) : "";
     html = replaceMarkerContent(html, marker.start, marker.end, imageHtml);
