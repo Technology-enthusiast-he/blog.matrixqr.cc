@@ -67,7 +67,8 @@ test("supports the single eager, high-priority featured image", () => {
 test("keeps generated cards within mobile width and wraps long text inside the card", () => {
     const generator = fs.readFileSync(path.join(__dirname, "update-homepage.js"), "utf8");
     assert.ok(generator.includes('class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row'));
-    assert.ok(generator.includes('class="w-full min-w-0 max-w-full flex-1 space-y-3"'));
+    assert.ok(generator.includes('homepage-latest-card-content'));
+    assert.ok(generator.includes('homepage-latest-card-image'));
     assert.ok(generator.includes('class="break-words [overflow-wrap:anywhere] text-lg'));
     assert.ok(generator.includes('class="break-words [overflow-wrap:anywhere] text-slate-400 text-sm'));
 });
@@ -90,7 +91,10 @@ test("forces a single-column layout when mobile browsers expose a wide CSS viewp
     const css = fs.readFileSync(path.join(__dirname, "..", "src", "input.css"), "utf8");
     assert.ok(css.includes("@media (max-width: 1279px)"));
     assert.ok(css.includes('body > div[class~="lg:grid-cols-12"]'));
-    assert.ok(css.includes('main article[class~="md:flex-row"]'));
-    assert.ok(css.includes("flex-direction: column !important"));
-    assert.ok(css.includes("aspect-ratio: 16 / 9 !important"));
+    assert.ok(css.includes("box-sizing: border-box !important"));
+    assert.ok(css.includes("main article.homepage-latest-card"));
+    assert.ok(css.includes("homepage-latest-card-content"));
+    assert.ok(css.includes("max-height: 150px !important"));
+    assert.ok(!css.includes("main article > div {"));
+    assert.ok(!css.includes("body > div[class~=\"lg:grid-cols-12\"] {\n    display: block !important;\n    width: 100% !important;"));
 });

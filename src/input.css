@@ -438,18 +438,20 @@ body > header a > .bg-gradient-to-br svg * {
 }
 
 
-/* Mobile/tablet layout guard: some mobile browsers expose a desktop-sized CSS
-   viewport. Keep the homepage/archive grid and article cards in their compact
-   single-column layout until a genuinely wide viewport is available. */
+/* Compact homepage layout for narrow and tablet-width viewports.
+   Keep padding inside the available viewport and scope card rules to the
+   Latest Articles cards rather than every article on the site. */
 @media (max-width: 1279px) {
   body > div[class~="lg:grid-cols-12"] {
     display: block !important;
+    box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
   }
 
   body > div[class~="lg:grid-cols-12"] > main,
   body > div[class~="lg:grid-cols-12"] > aside {
+    box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -460,60 +462,56 @@ body > header a > .bg-gradient-to-br svg * {
     margin-top: 2rem !important;
   }
 
-  main article[class~="md:flex-row"] {
+  main article.homepage-latest-card {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     min-height: 0 !important;
+    overflow-wrap: anywhere !important;
   }
 
-  main article[class~="md:flex-row"] > div:first-of-type {
+  main article.homepage-latest-card > .homepage-latest-card-image {
+    box-sizing: border-box !important;
+    display: block !important;
     width: 100% !important;
-    max-width: none !important;
+    max-width: 100% !important;
+    max-height: 150px !important;
     min-width: 0 !important;
     flex: 0 0 auto !important;
-    aspect-ratio: 16 / 9 !important;
   }
 
-  main article[class~="md:flex-row"] > div:last-of-type {
+  main article.homepage-latest-card > .homepage-latest-card-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+  }
+
+  main article.homepage-latest-card > .homepage-latest-card-content {
+    box-sizing: border-box !important;
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     flex: 0 0 auto !important;
   }
-}
 
-
-/* Generated article-card content must remain inside its card at every
-   compact viewport. This explicit layout guard complements the Tailwind
-   utilities emitted from the JavaScript card templates. */
-@media (max-width: 1279px) {
-  body > div[class~="lg:grid-cols-12"] main article {
+  main article.homepage-latest-card h3,
+  main article.homepage-latest-card h3 a,
+  main article.homepage-latest-card p {
+    display: block !important;
     box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     overflow-wrap: anywhere !important;
-  }
-
-  body > div[class~="lg:grid-cols-12"] main article > div {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  body > div[class~="lg:grid-cols-12"] main article h3,
-  body > div[class~="lg:grid-cols-12"] main article h3 a,
-  body > div[class~="lg:grid-cols-12"] main article p {
-    max-width: 100% !important;
-    min-width: 0 !important;
-    overflow-wrap: anywhere !important;
+    word-break: normal !important;
     white-space: normal !important;
-  }
-
-  body > div[class~="lg:grid-cols-12"] main article img {
-    max-width: 100% !important;
   }
 }
