@@ -104,21 +104,23 @@ function createCard(post) {
     const href = escapeHtml(getPostPath(post));
 
     return `
-        <article class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition-colors hover:border-cyan-500/50">
-            ${renderArticleCardImage(post, { containerClass: "mb-4 block aspect-video overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950" })}
-            <div class="mb-3 flex flex-wrap items-center gap-2">
-                <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
-                    ${escapeHtml(info.label)}
-                </span>
-                <time class="text-xs text-slate-500" datetime="${date}">${date}</time>
+        <article class="group flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-4 transition-colors hover:border-cyan-500/50">
+            ${renderArticleCardImage(post)}
+            <div class="min-w-0 flex-1">
+                <div class="mb-2 flex flex-wrap items-center gap-2">
+                    <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-300">
+                        ${escapeHtml(info.label)}
+                    </span>
+                    <time class="text-xs text-slate-500" datetime="${date}">${date}</time>
+                </div>
+                <h3 class="text-base font-semibold text-white transition-colors group-hover:text-cyan-300">
+                    <a href="${href}">${title}</a>
+                </h3>
+                <p class="mt-2 text-sm leading-5 text-slate-400 line-clamp-3">${description}</p>
+                <a href="${href}" class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300">
+                    Read article <span aria-hidden="true">→</span>
+                </a>
             </div>
-            <h3 class="text-lg font-semibold text-white transition-colors group-hover:text-cyan-300">
-                <a href="${href}">${title}</a>
-            </h3>
-            <p class="mt-2 text-sm leading-6 text-slate-400">${description}</p>
-            <a href="${href}" class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300">
-                Read article <span aria-hidden="true">→</span>
-            </a>
         </article>
     `;
 }
