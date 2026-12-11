@@ -128,7 +128,7 @@ test("generates Latest Articles markup with a real mobile-first card layout", ()
             "<!-- AUTO-ARTICLE-MARQUEE-START --><!-- AUTO-ARTICLE-MARQUEE-END -->",
             "<!-- AUTO-FEATURED-IMAGE-START --><!-- AUTO-FEATURED-IMAGE-END -->"
         ];
-        fs.writeFileSync(path.join(tempRoot, "index.html"), markers.join("\\n"));
+        fs.writeFileSync(path.join(tempRoot, "index.html"), markers.join("\n"));
 
         const result = spawnSync(process.execPath, [path.join(scriptsDir, "update-homepage.js")], {
             cwd: tempRoot,
@@ -142,16 +142,16 @@ test("generates Latest Articles markup with a real mobile-first card layout", ()
         assert.ok(latestStart >= 0 && latestEnd > latestStart, "Latest Articles markers should remain valid");
 
         const latestHtml = generated.slice(latestStart, latestEnd);
-        const articleMatch = latestHtml.match(/<article\\b[^>]*>[\\s\\S]*?<\\/article>/i);
+        const articleMatch = latestHtml.match(/<article\b[^>]*>[\s\S]*?<\/article>/i);
         assert.ok(articleMatch, "the generator should output a Latest Articles article");
         const articleHtml = articleMatch[0];
 
-        assert.match(articleHtml, /class="[^"]*\\bw-full\\b[^"]*\\bmin-w-0\\b[^"]*\\bmax-w-full\\b[^"]*\\bbox-border\\b[^"]*\\bflex\\s+flex-col\\s+md:flex-row/);
-        assert.match(articleHtml, /homepage-latest-card-image w-full md:w-\\[42%\\]/);
+        assert.match(articleHtml, /class="[^"]*\bw-full\b[^"]*\bmin-w-0\b[^"]*\bmax-w-full\b[^"]*\bbox-border\b[^"]*\bflex\s+flex-col\s+md:flex-row/);
+        assert.match(articleHtml, /homepage-latest-card-image w-full md:w-\[42%\]/);
         assert.match(articleHtml, /homepage-latest-card-content/);
-        assert.match(articleHtml, /<h3 class="break-words \\[overflow-wrap:anywhere\\]/);
-        assert.match(articleHtml, /<p class="break-words \\[overflow-wrap:anywhere\\]/);
-        assert.doesNotMatch(articleHtml, /<article class="[^"]*\\bflex items-start\\b/);
+        assert.match(articleHtml, /<h3 class="break-words \[overflow-wrap:anywhere\]/);
+        assert.match(articleHtml, /<p class="break-words \[overflow-wrap:anywhere\]/);
+        assert.doesNotMatch(articleHtml, /<article class="[^"]*\bflex items-start\b/);
     } finally {
         fs.rmSync(tempRoot, { recursive: true, force: true });
     }
