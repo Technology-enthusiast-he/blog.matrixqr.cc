@@ -29,37 +29,37 @@ const end = html.indexOf(END);
 if (end <= start) fail("Latest Articles markers are missing or out of order.");
 
 const latestHtml = html.slice(start, end);
-const cards = [...latestHtml.matchAll(/<article\\b[^>]*>[\\s\\S]*?<\\/article>/gi)].map(match => match[0]);
+const cards = [...latestHtml.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)].map(match => match[0]);
 if (cards.length === 0) fail("No generated article cards were found in the final Latest Articles section.");
 
 for (const [index, card] of cards.entries()) {
-    const openingTag = card.match(/^<article\\b[^>]*>/i)?.[0] || "";
-    const classValue = openingTag.match(/\\bclass=["']([^"']*)["']/i)?.[1] || "";
+    const openingTag = card.match(/^<article\b[^>]*>/i)?.[0] || "";
+    const classValue = openingTag.match(/\bclass=["']([^"']*)["']/i)?.[1] || "";
     const label = `Latest Articles card #${index + 1}`;
 
-    if (!classValue.split(/\\s+/).includes("homepage-latest-card")) {
+    if (!classValue.split(/\s+/).includes("homepage-latest-card")) {
         fail(`${label} is missing homepage-latest-card.`);
     }
-    if (!/\\bflex\\s+flex-col\\s+md:flex-row\\b/.test(classValue)) {
+    if (!/\bflex\s+flex-col\s+md:flex-row\b/.test(classValue)) {
         fail(`${label} is not mobile-first (expected flex-col md:flex-row).`);
     }
-    if (!/\\bw-full\\b/.test(classValue) || !/\\bmin-w-0\\b/.test(classValue) ||
-        !/\\bmax-w-full\\b/.test(classValue) || !/\\bbox-border\\b/.test(classValue)) {
+    if (!/\bw-full\b/.test(classValue) || !/\bmin-w-0\b/.test(classValue) ||
+        !/\bmax-w-full\b/.test(classValue) || !/\bbox-border\b/.test(classValue)) {
         fail(`${label} is missing width-containment classes.`);
     }
-    if (/\\bflex\\s+items-start\\b/.test(classValue)) {
+    if (/\bflex\s+items-start\b/.test(classValue)) {
         fail(`${label} contains the legacy horizontal flex layout.`);
     }
-    if (!/homepage-latest-card-image[^"']*\\bw-full\\b/.test(card)) {
+    if (!/homepage-latest-card-image[^"']*\bw-full\b/.test(card)) {
         fail(`${label} is missing the responsive image wrapper.`);
     }
     if (!/homepage-latest-card-content/.test(card)) {
         fail(`${label} is missing the bounded content wrapper.`);
     }
-    if (!/<h3\\b[^>]*class=["'][^"']*break-words[^"']*overflow-wrap:anywhere/i.test(card)) {
+    if (!/<h3\b[^>]*class=["'][^"']*break-words[^"']*overflow-wrap:anywhere/i.test(card)) {
         fail(`${label} title is missing long-word wrapping rules.`);
     }
-    if (!/<p\\b[^>]*class=["'][^"']*break-words[^"']*overflow-wrap:anywhere/i.test(card)) {
+    if (!/<p\b[^>]*class=["'][^"']*break-words[^"']*overflow-wrap:anywhere/i.test(card)) {
         fail(`${label} description is missing long-word wrapping rules.`);
     }
 }
