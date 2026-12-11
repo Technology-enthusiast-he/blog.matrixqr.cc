@@ -50,6 +50,7 @@ jobs:
           node --check scripts/validate-seo-structured-data.test.js
           node --check scripts/validate-images.js
           node --check scripts/validate-images.test.js
+          node --check scripts/homepage-responsive.browser.test.js
           node --check scripts/audit-site-architecture.js
           node --check scripts/validate-internal-links.js
           node --check scripts/validate-internal-links.test.js
@@ -106,6 +107,12 @@ jobs:
 
       - name: Run full site build
         run: npm run build
+
+      - name: Install Chromium for responsive browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Test homepage layout in real browser viewports
+        run: npm run test:homepage-browser
 
       - name: Verify generated RSS feed
         run: |
