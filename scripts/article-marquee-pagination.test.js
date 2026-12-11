@@ -17,7 +17,7 @@ test("homepage pagination renders clickable article images from the matching pag
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const scripts = path.join(root, "scripts");
     fs.mkdirSync(scripts, { recursive: true });
-    for (const file of ["generate-pagination.js", "article-marquee.js"]) {
+    for (const file of ["generate-pagination.js", "article-marquee.js", "article-card-image.js"]) {
         fs.copyFileSync(path.join(REPO_ROOT, "scripts", file), path.join(scripts, file));
     }
 
@@ -35,7 +35,7 @@ test("homepage pagination renders clickable article images from the matching pag
     });
     fs.writeFileSync(path.join(root, "posts.json"), JSON.stringify(posts, null, 2));
     const homepage = '<!doctype html><html><head><title>Fixture</title><meta name="description" content="Fixture description"><link rel="canonical" href="https://blog.matrixqr.cc/"></head><body>' +
-        '<!-- Section 1: Featured & Recommendation --><!-- Section 4: Latest Articles -->' +
+        '<!-- Section 1: Featured & Recommendation --><div><!-- AUTO-FEATURED-IMAGE-START --><!-- AUTO-FEATURED-IMAGE-END --></div><!-- Section 4: Latest Articles -->' +
         '<section aria-label="Featured article images"><!-- AUTO-ARTICLE-MARQUEE-START --><!-- AUTO-ARTICLE-MARQUEE-END --></section>' +
         '<section><!-- AUTO-POSTS-START --><!-- AUTO-POSTS-END --></section>' +
         '<div class="flex justify-center mt-12 mb-10 gap-3 flex-wrap"></div></body></html>';
@@ -65,7 +65,7 @@ test("homepage generation ignores article links inside the generated marquee and
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const scripts = path.join(root, "scripts");
     fs.mkdirSync(scripts, { recursive: true });
-    for (const file of ["update-homepage.js", "article-categories.js"]) {
+    for (const file of ["update-homepage.js", "article-categories.js", "article-card-image.js"]) {
         fs.copyFileSync(path.join(REPO_ROOT, "scripts", file), path.join(scripts, file));
     }
 
