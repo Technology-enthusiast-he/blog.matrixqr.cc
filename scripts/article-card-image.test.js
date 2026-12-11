@@ -10,7 +10,7 @@ test("renders a same-site article image with accessible alt text and lazy loadin
         imageAlt: 'Guide "cover" & details'
     });
 
-    assert.match(html, /class="w-\[36%\] max-w-\[180px\] shrink-0 aspect-\[4\/3\]/);
+    assert.match(html, /class="w-\[42%\] max-w-\[220px\] shrink-0 aspect-\[4\/3\]/);
     assert.match(html, /src="https:\/\/blog\.matrixqr\.cc\/posts\/images\/example\.webp"/);
     assert.match(html, /alt="Guide &quot;cover&quot; &amp; details"/);
     assert.match(html, /width="640" height="360" loading="lazy" decoding="async"/);
@@ -24,7 +24,7 @@ test("uses a consistent visual fallback when an article has no safe preview imag
         image: "https://images.example.com/cover.webp"
     });
 
-    assert.match(html, /class="w-\[36%\] max-w-\[180px\] shrink-0 aspect-\[4\/3\]/);
+    assert.match(html, /class="w-\[42%\] max-w-\[220px\] shrink-0 aspect-\[4\/3\]/);
     assert.match(html, /MATRIXQR · ARTICLE/);
     assert.doesNotMatch(html, /<img\b/);
     assert.doesNotMatch(html, /images\.example\.com/);
