@@ -50,6 +50,7 @@ jobs:
           node --check scripts/validate-seo-structured-data.test.js
           node --check scripts/validate-images.js
           node --check scripts/validate-images.test.js
+          node --check scripts/homepage-responsive.browser.test.js
           node --check scripts/audit-site-architecture.js
           node --check scripts/validate-internal-links.js
           node --check scripts/validate-internal-links.test.js
