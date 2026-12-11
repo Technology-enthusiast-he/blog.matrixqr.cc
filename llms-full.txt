@@ -995,7 +995,7 @@ If you are still comparing tools rather than following a specific workflow, see 
 
 This guide explains how to create a logo QR code, check scan reliability, choose between static and dynamic codes, and understand browser-side rendering with [MatrixQR Studio](https://www.matrixqr.cc/). Branding may improve recognition, but its effect on engagement depends on audience, placement, and context. Privacy also depends on how the generator and the rest of the page process data.
 
-[![Free Custom QR Code Generator with Logo Interface - MatrixQR](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo.webp)](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo.webp)
+[![Branded QR code displayed on a restaurant table stand beside dining settings](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo.webp)](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo.webp)
 
 ## Why Your Brand Needs a Custom QR Code Generator with Logo
 
@@ -1025,7 +1025,7 @@ Before generating your code, it is critical to understand the technical differen
 
 Dynamic QR codes may suit campaigns that need destination editing or provider analytics. Static QR codes can avoid a QR-platform redirect for direct URLs, but they do not guarantee complete privacy: the destination website and other page components may still process requests. Read our detailed [Static vs. Dynamic QR code comparison guide](https://blog.matrixqr.cc/posts/static-vs-dynamic-qr) for deeper insights.
 
-[![Comparison Matrix of Static vs Dynamic Custom QR Codes](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo-1.webp)](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo-1.webp)
+[![Restaurant tabletop display featuring a branded QR code menu in a dining room](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo-1.webp)](https://blog.matrixqr.cc/posts/images/Boost-Your-Brand-with-Custom-QR-Codes-Featuring-Your-Logo-1.webp)
 
 ## Key Best Practices for Designing Scannable QR Codes
 
@@ -1143,7 +1143,7 @@ By MatrixQR Studio • Published on September 18, 2026 • Updated October 21, 2
 
 Generic, unbranded black-and-white QR codes are easily overlooked by restaurant patrons and can spark cybersecurity concerns like QR phishing (quishing). Adding a recognizable restaurant logo can support brand consistency and make a tabletop display easier to identify, but it does not verify the destination or prove that a QR code is safe. Avoid assuming a fixed increase in scan rates without evidence from your own audience.
 
-[![Free Custom Logo QR Code Generator for Restaurant Digital Menus | MatrixQR](https://blog.matrixqr.cc/posts/images/Menu-QR-Code-Generator-Logo-Upload-Feature.webp)](https://blog.matrixqr.cc/posts/images/Menu-QR-Code-Generator-Logo-Upload-Feature.webp)
+[![MatrixQR digital menu QR generator showing menu image upload, optional logo upload, and a QR code preview](https://blog.matrixqr.cc/posts/images/Menu-QR-Code-Generator-Logo-Upload-Feature.webp)](https://blog.matrixqr.cc/posts/images/Menu-QR-Code-Generator-Logo-Upload-Feature.webp)
 
 ## Why Branding Your Digital Menu QR Code Matters
 
