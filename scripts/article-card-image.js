@@ -50,8 +50,7 @@ function renderArticleCardImage(post, options = {}) {
             ' class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">'
         : '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 text-xs font-semibold tracking-widest text-slate-500" aria-hidden="true">MATRIXQR · ARTICLE</span>';
 
-    return '<a href="' + escapeHtml(href) + '" class="' + escapeHtml(containerClass) + '">' +
-        media + '</a>';
+    return '<div class="' + escapeHtml(containerClass) + '">' + media + '</div>';
 }
 
 module.exports = { getArticlePath, getSafeArticleImageUrl, renderArticleCardImage };
