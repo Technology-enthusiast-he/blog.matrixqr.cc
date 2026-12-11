@@ -164,9 +164,9 @@ function createArticleCard(post, type = "Article") {
     }
 
     return `
-                    <article class="flex flex-col md:flex-row items-stretch md:items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
+                    <article class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row items-stretch md:items-start gap-4 bg-[#080d1a]/60 border border-slate-800/80 ${hoverClass} rounded-2xl p-4 transition-all duration-300 group hover:bg-[#0a1128]/80">
                         ${renderArticleCardImage(post)}
-                        <div class="min-w-0 flex-1 space-y-3">
+                        <div class="w-full min-w-0 max-w-full flex-1 space-y-3">
                             <div class="flex flex-wrap items-center gap-2 text-xs">
                                 <span class="${badgeClass}">
                                     ${escapeHtml(type)}
@@ -175,11 +175,11 @@ function createArticleCard(post, type = "Article") {
                                 <time datetime="${datetime}" class="text-slate-400 font-mono">${date}</time>
                             </div>
 
-                            <h3 class="text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                            <h3 class="break-words [overflow-wrap:anywhere] text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
                                 <a href="${url}">${title}</a>
                             </h3>
 
-                            <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">
+                            <p class="break-words [overflow-wrap:anywhere] text-slate-400 text-sm leading-relaxed line-clamp-3">
                                 ${description}
                             </p>
                         </div>
