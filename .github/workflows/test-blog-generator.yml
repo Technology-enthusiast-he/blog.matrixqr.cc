@@ -107,6 +107,12 @@ jobs:
       - name: Run full site build
         run: npm run build
 
+      - name: Install Chromium for responsive browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Test homepage layout in real browser viewports
+        run: npm run test:homepage-browser
+
       - name: Verify generated RSS feed
         run: |
           node -e "
