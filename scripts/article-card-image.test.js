@@ -68,7 +68,8 @@ test("keeps generated cards within mobile width and wraps long text inside the c
     const generator = fs.readFileSync(path.join(__dirname, "update-homepage.js"), "utf8");
     assert.ok(generator.includes('class="w-full min-w-0 max-w-full box-border flex flex-col md:flex-row'));
     assert.ok(generator.includes('homepage-latest-card-content'));
-    assert.ok(generator.includes('homepage-latest-card-image'));
+    assert.ok(generator.includes('class="w-full md:w-auto min-w-0 max-w-full flex-1 space-y-3 ${contentClass}"'));
+    assert.ok(generator.includes('homepage-latest-card-image w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3]'));
     assert.ok(generator.includes('class="break-words [overflow-wrap:anywhere] text-lg'));
     assert.ok(generator.includes('class="break-words [overflow-wrap:anywhere] text-slate-400 text-sm'));
 });
