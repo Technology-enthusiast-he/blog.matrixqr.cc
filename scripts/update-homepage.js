@@ -22,6 +22,12 @@ const MARQUEE_END = "<!-- AUTO-ARTICLE-MARQUEE-END -->";
 const FEATURED_IMAGE_START = "<!-- AUTO-FEATURED-IMAGE-START -->";
 const FEATURED_IMAGE_END = "<!-- AUTO-FEATURED-IMAGE-END -->";
 const FEATURED_POST_URL = "/posts/can-you-recommend-a-qr-code-generator-that-allows-customization";
+const MANUAL_CARD_IMAGE_MARKERS = [
+    { url: "/posts/2026-10/introducing-matrixqr-url-generator", start: "<!-- AUTO-CARD-URL-GENERATOR-IMAGE-START -->", end: "<!-- AUTO-CARD-URL-GENERATOR-IMAGE-END -->" },
+    { url: "/posts/how-we-secured-digital-menu-qr-codes-canvas-sanitization", start: "<!-- AUTO-CARD-CANVAS-IMAGE-START -->", end: "<!-- AUTO-CARD-CANVAS-IMAGE-END -->" },
+    { url: "/posts/custom-qr-code-generator-logo", start: "<!-- AUTO-CARD-CUSTOM-LOGO-IMAGE-START -->", end: "<!-- AUTO-CARD-CUSTOM-LOGO-IMAGE-END -->" },
+    { url: "/posts/image-to-qr-menu-guide", start: "<!-- AUTO-CARD-MENU-GUIDE-IMAGE-START -->", end: "<!-- AUTO-CARD-MENU-GUIDE-IMAGE-END -->" }
+];
 
 const MAX_POSTS_PER_SECTION = 6;
 const SITE_ORIGIN = "https://blog.matrixqr.cc";
@@ -284,6 +290,13 @@ const featuredImageHtml = featuredPost
     })
     : "";
 html = replaceMarkerContent(html, FEATURED_IMAGE_START, FEATURED_IMAGE_END, featuredImageHtml);
+
+// Reuse each manually curated card's existing article image from posts.json.
+for (const marker of MANUAL_CARD_IMAGE_MARKERS) {
+    const post = posts.find((item) => normalizeUrl(item.url) === normalizeUrl(marker.url));
+    const imageHtml = post ? renderArticleCardImage(post) : "";
+    html = replaceMarkerContent(html, marker.start, marker.end, imageHtml);
+}
 
 // Remove ALL automatic areas temporarily when collecting
 // manually existing homepage links.
