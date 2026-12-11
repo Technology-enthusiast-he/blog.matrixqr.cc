@@ -1,5 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
+const fs = require("node:fs");
+const path = require("node:path");
 const { renderArticleCardImage } = require("./article-card-image");
 
 test("renders a same-site article image with accessible alt text and lazy loading", () => {
@@ -10,7 +12,7 @@ test("renders a same-site article image with accessible alt text and lazy loadin
         imageAlt: 'Guide "cover" & details'
     });
 
-    assert.match(html, /class="w-\[42%\] min-w-\[128px\] max-w-\[220px\] shrink-0 aspect-\[4\/3\]/);
+    assert.ok(html.includes('class="w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950"'));
     assert.match(html, /src="https:\/\/blog\.matrixqr\.cc\/posts\/images\/example\.webp"/);
     assert.match(html, /alt="Guide &quot;cover&quot; &amp; details"/);
     assert.match(html, /width="640" height="360" loading="lazy" decoding="async"/);
@@ -24,7 +26,7 @@ test("uses a consistent visual fallback when an article has no safe preview imag
         image: "https://images.example.com/cover.webp"
     });
 
-    assert.match(html, /class="w-\[42%\] min-w-\[128px\] max-w-\[220px\] shrink-0 aspect-\[4\/3\]/);
+    assert.ok(html.includes('class="w-full md:w-[42%] min-w-0 md:min-w-[128px] max-w-none md:max-w-[220px] shrink-0 aspect-[16/9] md:aspect-[4/3] overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950"'));
     assert.match(html, /MATRIXQR · ARTICLE/);
     assert.doesNotMatch(html, /<img\b/);
     assert.doesNotMatch(html, /images\.example\.com/);
@@ -59,4 +61,18 @@ test("supports the single eager, high-priority featured image", () => {
     });
 
     assert.match(html, /width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"/);
+});
+
+
+test("keeps article cards stacked on mobile and horizontal from medium screens", () => {
+    const expected = "flex flex-col md:flex-row items-stretch md:items-start gap-4";
+    for (const file of [
+        "index.html",
+        "scripts/update-homepage.js",
+        "scripts/generate-archive.js",
+        "scripts/generate-category-pages.js"
+    ]) {
+        const source = fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+        assert.ok(source.includes(expected), `${file} should use the responsive card layout`);
+    }
 });
