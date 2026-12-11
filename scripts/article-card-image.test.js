@@ -84,3 +84,13 @@ test("keeps article cards stacked on mobile and horizontal from medium screens",
         assert.ok(source.includes(expected), `${file} should use the responsive card layout`);
     }
 });
+
+
+test("forces a single-column layout when mobile browsers expose a wide CSS viewport", () => {
+    const css = fs.readFileSync(path.join(__dirname, "..", "src", "input.css"), "utf8");
+    assert.ok(css.includes("@media (max-width: 1279px)"));
+    assert.ok(css.includes('body > div[class~="lg:grid-cols-12"]'));
+    assert.ok(css.includes('main article[class~="md:flex-row"]'));
+    assert.ok(css.includes("flex-direction: column !important"));
+    assert.ok(css.includes("aspect-ratio: 16 / 9 !important"));
+});
