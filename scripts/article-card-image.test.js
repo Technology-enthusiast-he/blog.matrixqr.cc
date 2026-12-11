@@ -99,3 +99,60 @@ test("forces a single-column layout when mobile browsers expose a wide CSS viewp
     assert.ok(!css.includes("main article > div {"));
     assert.ok(!css.includes("body > div[class~=\"lg:grid-cols-12\"] {\n    display: block !important;\n    width: 100% !important;"));
 });
+
+
+test("generates Latest Articles markup with a real mobile-first card layout", () => {
+    const { spawnSync } = require("node:child_process");
+    const os = require("node:os");
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "matrixqr-homepage-test-"));
+    const scriptsDir = path.join(tempRoot, "scripts");
+    fs.mkdirSync(scriptsDir, { recursive: true });
+
+    try {
+        for (const file of ["update-homepage.js", "article-categories.js", "article-card-image.js"]) {
+            fs.copyFileSync(path.join(__dirname, file), path.join(scriptsDir, file));
+        }
+
+        fs.writeFileSync(path.join(tempRoot, "posts.json"), JSON.stringify([{
+            title: "A generated article with a deliberately long title to verify wrapping",
+            description: "A generated description used to verify that the text stays inside its card on narrow screens.",
+            url: "/posts/generated-mobile-layout-regression",
+            category: "General",
+            datePublished: "2026-12-11"
+        }], null, 2));
+
+        const markers = [
+            "<!-- AUTO-SECURITY-START --><!-- AUTO-SECURITY-END -->",
+            "<!-- AUTO-MENU-START --><!-- AUTO-MENU-END -->",
+            "<!-- AUTO-POSTS-START --><!-- AUTO-POSTS-END -->",
+            "<!-- AUTO-ARTICLE-MARQUEE-START --><!-- AUTO-ARTICLE-MARQUEE-END -->",
+            "<!-- AUTO-FEATURED-IMAGE-START --><!-- AUTO-FEATURED-IMAGE-END -->"
+        ];
+        fs.writeFileSync(path.join(tempRoot, "index.html"), markers.join("\\n"));
+
+        const result = spawnSync(process.execPath, [path.join(scriptsDir, "update-homepage.js")], {
+            cwd: tempRoot,
+            encoding: "utf8"
+        });
+        assert.equal(result.status, 0, result.stderr || result.stdout);
+
+        const generated = fs.readFileSync(path.join(tempRoot, "index.html"), "utf8");
+        const latestStart = generated.indexOf("<!-- AUTO-POSTS-START -->");
+        const latestEnd = generated.indexOf("<!-- AUTO-POSTS-END -->");
+        assert.ok(latestStart >= 0 && latestEnd > latestStart, "Latest Articles markers should remain valid");
+
+        const latestHtml = generated.slice(latestStart, latestEnd);
+        const articleMatch = latestHtml.match(/<article\\b[^>]*>[\\s\\S]*?<\\/article>/i);
+        assert.ok(articleMatch, "the generator should output a Latest Articles article");
+        const articleHtml = articleMatch[0];
+
+        assert.match(articleHtml, /class="[^"]*\\bw-full\\b[^"]*\\bmin-w-0\\b[^"]*\\bmax-w-full\\b[^"]*\\bbox-border\\b[^"]*\\bflex\\s+flex-col\\s+md:flex-row/);
+        assert.match(articleHtml, /homepage-latest-card-image w-full md:w-\\[42%\\]/);
+        assert.match(articleHtml, /homepage-latest-card-content/);
+        assert.match(articleHtml, /<h3 class="break-words \\[overflow-wrap:anywhere\\]/);
+        assert.match(articleHtml, /<p class="break-words \\[overflow-wrap:anywhere\\]/);
+        assert.doesNotMatch(articleHtml, /<article class="[^"]*\\bflex items-start\\b/);
+    } finally {
+        fs.rmSync(tempRoot, { recursive: true, force: true });
+    }
+});
