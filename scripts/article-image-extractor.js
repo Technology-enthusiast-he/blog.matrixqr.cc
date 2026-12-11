@@ -10,16 +10,18 @@ function decodeHtmlEntities(value = "") {
 }
 
 function getAttribute(tag, name) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const match = tag.match(new RegExp("\\b" + escaped + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i"));
-    return match ? decodeHtmlEntities(match[1] ?? match[2] ?? match[3] ?? "") : "";
+    for (const match of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+        if (match[1].toLowerCase() === name.toLowerCase()) {
+            return decodeHtmlEntities(match[2] ?? match[3] ?? match[4] ?? "");
+        }
+    }
+    return "";
 }
 
 function normalizeArticleImage(value, canonical) {
     if (typeof value !== "string" || !value.trim()) return "";
     try {
-        const candidate = decodeHtmlEntities(value.trim());
-        const url = new URL(candidate, canonical || SITE_ORIGIN);
+        const url = new URL(decodeHtmlEntities(value.trim()), canonical || SITE_ORIGIN);
         if (url.protocol !== "https:" || url.origin !== SITE_ORIGIN) return "";
         url.hash = "";
         return url.href;
