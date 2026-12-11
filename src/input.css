@@ -436,3 +436,50 @@ body > header a > .bg-gradient-to-br svg * {
     font-size: .625rem !important;
   }
 }
+
+
+/* Mobile/tablet layout guard: some mobile browsers expose a desktop-sized CSS
+   viewport. Keep the homepage/archive grid and article cards in their compact
+   single-column layout until a genuinely wide viewport is available. */
+@media (max-width: 1279px) {
+  body > div[class~="lg:grid-cols-12"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body > div[class~="lg:grid-cols-12"] > main,
+  body > div[class~="lg:grid-cols-12"] > aside {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+  }
+
+  body > div[class~="lg:grid-cols-12"] > aside {
+    margin-top: 2rem !important;
+  }
+
+  main article[class~="md:flex-row"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  main article[class~="md:flex-row"] > div:first-of-type {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  main article[class~="md:flex-row"] > div:last-of-type {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+  }
+}
