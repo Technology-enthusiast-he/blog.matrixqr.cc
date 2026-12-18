@@ -515,3 +515,42 @@ body > header a > .bg-gradient-to-br svg * {
     white-space: normal !important;
   }
 }
+
+
+/* Responsive article comparison tables.
+   Keep the table's readable column widths and let the wrapper scroll on
+   narrow screens instead of shrinking or clipping table content. */
+main article .article-table-scroll {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 28px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+}
+main article .article-table-scroll:focus-visible {
+  outline: 3px solid var(--mq-focus);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+main article .article-table-scroll > .table-custom {
+  display: table !important;
+  width: 100%;
+  min-width: 680px;
+  max-width: none;
+  margin: 0;
+  table-layout: auto;
+}
+@media (max-width: 640px) {
+  main article .table-custom { display: table !important; overflow: visible; }
+  main article .article-table-scroll > .table-custom th,
+  main article .article-table-scroll > .table-custom td {
+    padding: 10px 12px;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+}
